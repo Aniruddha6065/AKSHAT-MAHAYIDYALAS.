@@ -148,9 +148,56 @@ export function generateSimpleHostingerHtml(config: HostingerExportConfig): stri
 
     /* Footer */
     footer { padding: 32px 0; font-family: Arial, sans-serif; font-size: 13px; color: #57534e; }
+
+    /* Opening Prototype Pop-up */
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .popup-card {
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-radius: 10px;
+      max-width: 500px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+    .popup-badge {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      color: #9a3412;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
   </style>
 </head>
 <body>
+
+  <!-- OPENING PROTOTYPE POP-UP -->
+  <div id="prototype-popup" class="popup-backdrop" role="dialog" aria-modal="true">
+    <div class="popup-card">
+      <div class="popup-badge">Prototype Notice · Server Error</div>
+      <h2 style="margin-bottom: 10px;">AKSHAT MAHAYIDYALAS — Prototype Website</h2>
+      <p>
+        This website is a <strong>prototype</strong>. The website is already deployed on the server, and the <strong>original website with original data</strong> is going to be deployed within <strong>2 to 3 days</strong>.
+      </p>
+      <p style="background: #fffbeb; border: 1px solid #fde68a; padding: 10px 12px; border-radius: 6px; font-size: 14px; color: #78350f;">
+        Due to a server error, this update is taking additional time. Degree dates and library volume figures are set to <strong>000</strong> as prototype placeholders.
+      </p>
+      <div style="text-align: right; margin-top: 16px;">
+        <button class="btn" onclick="closePrototypePopup()">Continue to Prototype</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 1. TOP NAVIGATION -->
   <header>
@@ -170,9 +217,9 @@ export function generateSimpleHostingerHtml(config: HostingerExportConfig): stri
   <div class="notice-bar" id="top">
     <div class="container notice-box">
       <div>
-        <div class="notice-title">NOTICE: Website Already Hosted on Server — Temporary Server Error (Under Development)</div>
+        <div class="notice-title">PROTOTYPE NOTICE: Website Already Deployed — Server Error (Updating in 2–3 Days)</div>
         <div class="notice-text">
-          This website for <strong>AKSHAT MAHAYIDYALAS</strong> is already hosted on the server, but there is currently a technical error during setup. Full academic pages and admissions updates will be live within <strong>2 to 3 days</strong> (${eta}).
+          This website for <strong>AKSHAT MAHAYIDYALAS</strong> is a prototype. It is already deployed on the server, and the original website with original data will be deployed within <strong>2 to 3 days</strong> (${eta}). Due to a server error, this is taking time.
         </div>
       </div>
       <a href="#update-label" class="btn">Update Label</a>
@@ -243,32 +290,32 @@ export function generateSimpleHostingerHtml(config: HostingerExportConfig): stri
 
       <div class="grid-3" id="course-list">
         <div class="card course-item" data-level="UG">
-          <p class="meta">Undergraduate · 3 Years</p>
+          <p class="meta">Undergraduate · Degree Date: 000</p>
           <h3>Bachelor of Arts (B.A.)</h3>
           <p>Hindi, English, History, Political Science, Sociology, Economics.</p>
         </div>
         <div class="card course-item" data-level="UG">
-          <p class="meta">Undergraduate · 3 Years</p>
+          <p class="meta">Undergraduate · Degree Date: 000</p>
           <h3>Bachelor of Science (B.Sc.)</h3>
           <p>Physics, Chemistry, Mathematics, Botany, Zoology.</p>
         </div>
         <div class="card course-item" data-level="UG">
-          <p class="meta">Undergraduate · 3 Years</p>
+          <p class="meta">Undergraduate · Degree Date: 000</p>
           <h3>Bachelor of Commerce (B.Com.)</h3>
           <p>Accounting, Business Law, Taxation, Corporate Finance.</p>
         </div>
         <div class="card course-item" data-level="UG">
-          <p class="meta">Undergraduate · 3 Years</p>
+          <p class="meta">Undergraduate · Degree Date: 000</p>
           <h3>B.C.A. &amp; B.B.A.</h3>
           <p>Programming, Web Design, Databases, and Business Management.</p>
         </div>
         <div class="card course-item" data-level="PG">
-          <p class="meta">Postgraduate · 2 Years</p>
+          <p class="meta">Postgraduate · Degree Date: 000</p>
           <h3>Master of Arts (M.A.)</h3>
           <p>Specializations in History, Political Science, and Sociology.</p>
         </div>
         <div class="card course-item" data-level="PG">
-          <p class="meta">Postgraduate · 2 Years</p>
+          <p class="meta">Postgraduate · Degree Date: 000</p>
           <h3>Master of Science (M.Sc.) &amp; M.Com.</h3>
           <p>Advanced studies in Science disciplines and Financial Management.</p>
         </div>
@@ -282,9 +329,9 @@ export function generateSimpleHostingerHtml(config: HostingerExportConfig): stri
       <h2>Library &amp; Laboratory Facilities</h2>
       <div class="grid-2" style="margin-top: 16px;">
         <div class="card">
-          <h3>Central Library Facility</h3>
+          <h3>Central Library Facility (Volume: 000)</h3>
           <p>
-            Over 18,500 textbooks, reference books, university question banks, daily newspapers, and a quiet 140-seat reading room open Monday through Saturday.
+            Library Volume: 000 textbooks, reference books, university question banks, daily newspapers, and a quiet 140-seat reading room open Monday through Saturday.
           </p>
         </div>
         <div class="card">
@@ -340,6 +387,14 @@ export function generateSimpleHostingerHtml(config: HostingerExportConfig): stri
 
   <!-- SIMPLE VANILLA JAVASCRIPT -->
   <script>
+    // Close opening prototype notice popup
+    function closePrototypePopup() {
+      var popup = document.getElementById('prototype-popup');
+      if (popup) {
+        popup.style.display = 'none';
+      }
+    }
+
     // Filter UG and PG courses
     function filterCourses(level, clickedBtn) {
       var cards = document.querySelectorAll('.course-item');

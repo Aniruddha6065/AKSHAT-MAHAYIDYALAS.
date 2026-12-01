@@ -6,7 +6,7 @@ export interface CourseItem {
   stream: string;
   duration: string;
   eligibility: string;
-  intake: number;
+  intake: string;
   subjects: string[];
 }
 
@@ -47,16 +47,17 @@ export const INSTITUTE_PROFILE = {
   principalNote:
     'Education is most meaningful when classroom theory connects with real-world responsibility. At AKSHAT MAHAYIDYALAS, we guide every student toward intellectual clarity, practical competence, and civic integrity.',
   metrics: [
-    { label: 'Degree Programs', value: '08', detail: 'UG & PG Streams' },
-    { label: 'Library Volumes', value: '18,500+', detail: 'Textbooks & Journals' },
+    { label: 'Degree Programs', value: '000', detail: 'UG & PG Streams (Prototype)' },
+    { label: 'Library Volumes', value: '000', detail: 'Textbooks & Journals (Prototype)' },
     { label: 'Dedicated Labs', value: '06', detail: 'Science & Computing' },
     { label: 'Student Clubs', value: '05', detail: 'NSS, Cultural & Sports' },
   ],
   detailsList: [
     { term: 'Institution Name', description: 'AKSHAT MAHAYIDYALAS' },
-    { term: 'Academic Levels', description: 'Undergraduate (3 Years) & Postgraduate (2 Years)' },
+    { term: 'Degree Session / Date', description: '000' },
+    { term: 'Academic Levels', description: 'Undergraduate & Postgraduate' },
     { term: 'Medium of Instruction', description: 'English & Hindi' },
-    { term: 'Campus Facilities', description: 'Central Library, Science & Computer Labs, Seminar Hall' },
+    { term: 'Campus Facilities', description: 'Central Library (000 Volumes), Labs, Seminar Hall' },
     { term: 'Campus Hours', description: 'Monday to Saturday · 08:30 AM – 04:00 PM' },
     { term: 'Admissions Office', description: 'Administrative Block, Ground Floor · Desk 01' },
   ],
@@ -69,9 +70,9 @@ export const COURSES: CourseItem[] = [
     title: 'Bachelor of Arts (B.A.)',
     level: 'UG',
     stream: 'Humanities & Social Sciences',
-    duration: '3 Years (6 Semesters)',
+    duration: 'Date: 000',
     eligibility: '10+2 / Higher Secondary in any stream',
-    intake: 120,
+    intake: '000',
     subjects: ['Hindi Literature', 'English Literature', 'History', 'Political Science', 'Sociology', 'Economics'],
   },
   {
@@ -80,9 +81,9 @@ export const COURSES: CourseItem[] = [
     title: 'Bachelor of Science (B.Sc.)',
     level: 'UG',
     stream: 'Physical & Life Sciences',
-    duration: '3 Years (6 Semesters)',
+    duration: 'Date: 000',
     eligibility: '10+2 with Science (PCM / PCB)',
-    intake: 120,
+    intake: '000',
     subjects: ['Physics', 'Chemistry', 'Mathematics', 'Botany', 'Zoology', 'Environmental Studies'],
   },
   {
@@ -91,9 +92,9 @@ export const COURSES: CourseItem[] = [
     title: 'Bachelor of Commerce (B.Com.)',
     level: 'UG',
     stream: 'Commerce & Accounting',
-    duration: '3 Years (6 Semesters)',
+    duration: 'Date: 000',
     eligibility: '10+2 in Commerce or Equivalent',
-    intake: 90,
+    intake: '000',
     subjects: ['Financial Accounting', 'Business Law', 'Corporate Economics', 'Taxation', 'Auditing'],
   },
   {
@@ -102,9 +103,9 @@ export const COURSES: CourseItem[] = [
     title: 'Bachelor of Computer Applications (B.C.A.)',
     level: 'UG',
     stream: 'Computer Science & IT',
-    duration: '3 Years (6 Semesters)',
+    duration: 'Date: 000',
     eligibility: '10+2 with Mathematics / Computer Science',
-    intake: 60,
+    intake: '000',
     subjects: ['C & Java Programming', 'Web Technologies', 'Database Systems', 'Operating Systems', 'Networking'],
   },
   {
@@ -113,9 +114,9 @@ export const COURSES: CourseItem[] = [
     title: 'Bachelor of Business Administration (B.B.A.)',
     level: 'UG',
     stream: 'Management Studies',
-    duration: '3 Years (6 Semesters)',
+    duration: 'Date: 000',
     eligibility: '10+2 in any stream',
-    intake: 60,
+    intake: '000',
     subjects: ['Principles of Management', 'Marketing', 'Human Resource', 'Business Finance', 'Entrepreneurship'],
   },
   {
@@ -124,9 +125,9 @@ export const COURSES: CourseItem[] = [
     title: 'Master of Arts (M.A.)',
     level: 'PG',
     stream: 'Humanities & Social Sciences',
-    duration: '2 Years (4 Semesters)',
+    duration: 'Date: 000',
     eligibility: 'Graduation (B.A. or equivalent degree)',
-    intake: 40,
+    intake: '000',
     subjects: ['History', 'Political Science', 'Sociology', 'Hindi Literature'],
   },
   {
@@ -135,9 +136,9 @@ export const COURSES: CourseItem[] = [
     title: 'Master of Science (M.Sc.)',
     level: 'PG',
     stream: 'Pure & Applied Sciences',
-    duration: '2 Years (4 Semesters)',
+    duration: 'Date: 000',
     eligibility: 'B.Sc. in relevant science discipline',
-    intake: 30,
+    intake: '000',
     subjects: ['Chemistry', 'Physics', 'Botany', 'Mathematics'],
   },
   {
@@ -146,9 +147,9 @@ export const COURSES: CourseItem[] = [
     title: 'Master of Commerce (M.Com.)',
     level: 'PG',
     stream: 'Advanced Commerce & Finance',
-    duration: '2 Years (4 Semesters)',
+    duration: 'Date: 000',
     eligibility: 'B.Com. or B.B.A. degree',
-    intake: 40,
+    intake: '000',
     subjects: ['Advanced Accounting', 'Financial Management', 'Managerial Economics', 'Research Methodology'],
   },
 ];
@@ -162,11 +163,11 @@ export const FACILITIES: FacilityItem[] = [
     image: INSTITUTE_IMAGES.library,
     caption: 'Fig. 2 — Central Reading Room and archival reference stacks at AKSHAT MAHAYIDYALAS.',
     description:
-      'Our Central Library provides a peaceful, sunlit study environment stocked with over 18,500 textbooks, reference encyclopedias, university question banks, national newspapers, and academic journals covering both undergraduate and postgraduate syllabi.',
+      'Our Central Library provides a peaceful, sunlit study environment (current catalogue volume: 000 — official figures will be updated in the final release) covering textbooks, reference encyclopedias, university question banks, national newspapers, and academic journals.',
     highlights: [
-      { label: 'Collection', value: '18,500+ Books & Reference Volumes' },
+      { label: 'Library Volume', value: '000 Volumes' },
       { label: 'Seating Capacity', value: '140 Reading Seats' },
-      { label: 'Periodicals', value: '35+ National Journals & Magazines' },
+      { label: 'Periodicals', value: 'National Journals & Magazines' },
       { label: 'Library Hours', value: '08:30 AM – 04:30 PM (Mon–Sat)' },
     ],
   },
@@ -241,11 +242,11 @@ export const SOCIAL_ACTIVITIES: ActivityItem[] = [
 
 export const DEFAULT_HOSTINGER_NOTICE = {
   hostingProvider: 'Web Server',
-  errorCode: 'HTTP 503 · Temporary Server Notice',
-  headline: 'Website Already Hosted on Server — Currently Under Development',
+  errorCode: 'Prototype Notice · Server Error (Updating in 2–3 Days)',
+  headline: 'Prototype Website — Official Website Deploying Within 2–3 Days',
   message:
-    'The official website of AKSHAT MAHAYIDYALAS has already been hosted on the server, but there is currently a temporary server/configuration error while new modules are being linked. Our team is actively updating all admissions, timetable, and portal pages—the complete website will be updated within two to three days.',
-  etaText: 'Expected Full Update: Within 2–3 Days',
+    'This website is a prototype for AKSHAT MAHAYIDYALAS. The website is already deployed on the server, and the original website with original institute data is going to be deployed within two to three days. Due to a server error, this deployment is taking additional time.',
+  etaText: 'Original Website Deployment: Within 2–3 Days',
   contactEmail: 'info@akshatmahayidyalas.edu.in',
   contactPhone: '+91 98000 00000',
   address: 'AKSHAT MAHAYIDYALAS Campus, Main Institutional Road',

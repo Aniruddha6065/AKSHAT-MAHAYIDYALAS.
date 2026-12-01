@@ -28,7 +28,7 @@ export default function App() {
   const [courseFilter, setCourseFilter] = useState<CourseFilter>('ALL');
   const [courseQuery, setCourseQuery] = useState('');
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
-  const [showErrorModalPreview, setShowErrorModalPreview] = useState(false);
+  const [showErrorModalPreview, setShowErrorModalPreview] = useState(true);
 
   const [hostingerConfig, setHostingerConfig] = useState<HostingerExportConfig>({
     etaText: DEFAULT_HOSTINGER_NOTICE.etaText,
@@ -141,22 +141,31 @@ export default function App() {
             />
             <div className="text-sm leading-snug">
               <span className="font-semibold">
-                {DEFAULT_HOSTINGER_NOTICE.errorCode}:
+                Prototype Website Notice:
               </span>{' '}
               <span className="text-amber-900">
-                Website already hosted on the server, currently showing a temporary deployment error while under development. Full update arriving within{' '}
-                <strong className="font-semibold">2–3 days</strong>.
+                This website is a prototype and is already deployed on the server. The original website with official data will be deployed within{' '}
+                <strong className="font-semibold">2–3 days</strong> (delayed due to a server error).
               </span>
             </div>
           </div>
 
-          <a
-            href="#update-label"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9A3412] hover:text-[#7C2D12] underline underline-offset-4 whitespace-nowrap shrink-0 self-start md:self-center"
-          >
-            Go to Website Update Label
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
+          <div className="flex items-center gap-4 shrink-0 self-start md:self-center">
+            <button
+              type="button"
+              onClick={() => setShowErrorModalPreview(true)}
+              className="text-xs font-semibold text-[#1E3A8A] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+            >
+              View Notice Pop-up
+            </button>
+            <a
+              href="#update-label"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9A3412] hover:text-[#7C2D12] underline underline-offset-4 whitespace-nowrap shrink-0"
+            >
+              Update Label
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
 
@@ -400,7 +409,7 @@ export default function App() {
                   <div className="pt-4 border-t border-stone-200 flex items-center justify-between gap-4 text-xs text-stone-600">
                     <span>Eligibility: {course.eligibility}</span>
                     <span className="font-mono tabular-nums font-medium text-stone-800 whitespace-nowrap shrink-0">
-                      Intake: {course.intake} Seats
+                      Intake: {course.intake}
                     </span>
                   </div>
                 </article>
@@ -678,12 +687,15 @@ export default function App() {
               </button>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-3">
               <h2 className="font-serif text-2xl font-semibold text-stone-900">
-                AKSHAT MAHAYIDYALAS — Site Under Development
+                AKSHAT MAHAYIDYALAS — Prototype Website
               </h2>
               <p className="text-sm text-stone-700 leading-relaxed">
-                This website is already hosted on the server, but a temporary technical error has occurred during setup. Our team is updating the portal and all institute pages will be restored within <strong>2 to 3 days</strong>.
+                This website is currently a <strong>prototype</strong>. The website is already deployed on the server, and the <strong>original website with original institute data</strong> is going to be deployed within <strong>two to three days</strong>.
+              </p>
+              <p className="text-sm text-[#9A3412] bg-amber-50 border border-amber-200 rounded-lg px-3.5 py-2.5 leading-relaxed">
+                Due to a server error, full deployment is taking additional time. Current degree dates and library volume figures shown on this prototype are marked as <strong className="font-mono">000</strong> until original data goes live.
               </p>
             </div>
 
@@ -702,7 +714,7 @@ export default function App() {
                 onClick={() => setShowErrorModalPreview(false)}
                 className="px-4 py-2 text-xs font-semibold text-white bg-[#1E3A8A] hover:bg-[#172554] rounded-lg transition-colors"
               >
-                Return to Sample Homepage
+                Continue to Prototype Website
               </button>
             </div>
           </div>
