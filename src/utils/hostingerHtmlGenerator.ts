@@ -239,15 +239,14 @@ export function generateSimpleHostingerHtml(config: HostingerExportConfig): stri
           While our full portal is undergoing updates over the next 2–3 days, visitors and students can review our college profile, degree courses, library, laboratory facilities, and campus activities on this page.
         </p>
       </div>
-      <div class="photo-box">
-        <!-- EDIT HERE: Upload your campus photo as campus.jpg in your server public_html folder -->
-        <svg width="80" height="56" viewBox="0 0 80 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="6" y="20" width="68" height="30" stroke="#78716c" stroke-width="2" fill="#fbf9f5"/>
-          <polygon points="40,6 4,20 76,20" stroke="#78716c" stroke-width="2" fill="#e7e2d8"/>
-          <rect x="33" y="32" width="14" height="18" stroke="#78716c" stroke-width="2"/>
-        </svg>
-        <p class="meta" style="margin-top: 10px;">Campus Main Building — AKSHAT MAHAYIDYALAS</p>
-        <p class="sans" style="font-size: 12px; color: #78716c;">Tip: Replace this block with &lt;img src="campus.jpg" alt="Campus"&gt;</p>
+      <div class="photo-box" style="background: #fffbeb; border-color: #fde68a;">
+        <p class="sans" style="font-size: 12px; font-weight: bold; color: #9a3412; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
+          Server Error · Image Unavailable
+        </p>
+        <h3 style="margin-bottom: 8px;">Campus Photo — AKSHAT MAHAYIDYALAS</h3>
+        <p class="sans" style="font-size: 13px; color: #78350f; max-width: 420px; margin: 0 auto;">
+          This website is a prototype already deployed on the server. Due to a server error, original photos and data will be updated within <strong>2 to 3 days</strong>.
+        </p>
       </div>
     </div>
   </section>

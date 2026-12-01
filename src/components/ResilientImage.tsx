@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { ImageOff } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 
 interface ResilientImageProps {
   src: string;
@@ -9,34 +8,29 @@ interface ResilientImageProps {
 }
 
 export function ResilientImage({
-  src,
   alt,
-  className = 'w-full h-full object-cover',
   fallbackTitle,
 }: ResilientImageProps) {
-  const [hasError, setHasError] = useState(false);
-
-  if (hasError) {
-    return (
-      <div
-        role="img"
-        aria-label={alt}
-        className="w-full h-full min-h-[220px] flex flex-col items-center justify-center gap-2 bg-[#EFECE6] text-stone-600 p-6 text-center border border-stone-200"
-      >
-        <ImageOff className="w-6 h-6 text-stone-400" aria-hidden="true" />
-        <p className="text-sm font-medium text-stone-700">{fallbackTitle || alt}</p>
-        <p className="text-xs text-stone-500">AKSHAT MAHAYIDYALAS Campus Archive</p>
-      </div>
-    );
-  }
-
   return (
-    <img
-      src={src}
-      alt={alt}
-      referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
-      className={className}
-    />
+    <div
+      role="status"
+      aria-label={alt}
+      className="w-full h-full min-h-[240px] flex flex-col items-center justify-center gap-3 bg-amber-50/70 text-stone-800 p-6 sm:p-8 text-center"
+    >
+      <div className="flex items-center gap-2 text-[#9A3412]">
+        <AlertTriangle className="w-5 h-5 shrink-0" aria-hidden="true" />
+        <span className="text-xs font-semibold uppercase tracking-wider">
+          Server Error · Image Unavailable
+        </span>
+      </div>
+
+      <p className="font-serif text-lg sm:text-xl font-semibold text-stone-900 max-w-md">
+        {fallbackTitle || alt}
+      </p>
+
+      <p className="text-xs sm:text-sm text-stone-700 leading-relaxed max-w-md">
+        This website is a prototype already deployed on the server. Due to a server error, original institute images and data are taking time and will be updated within <strong>2 to 3 days</strong>.
+      </p>
+    </div>
   );
 }
