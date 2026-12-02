@@ -50,6 +50,7 @@ export const INSTITUTE_IMAGES = {
   certificate: '/assets/aistudio/WhatsApp_Image_2026-12-02_at_12.28.48_PM__1__14df0092.jpeg',
   admissionBrochure: '/assets/aistudio/WhatsApp_Image_2026-12-02_at_12.09.50_PM_6adef791.jpeg',
   directorPortrait: '/assets/aistudio/WhatsApp_Image_2026-12-02_at_12.15.00_PM_85abcc52.jpeg',
+  apsUniversityLogo: '/assets/aistudio/aps_university_logo.png',
 } as const;
 
 export const INSTITUTE_PROFILE = {
