@@ -64,7 +64,14 @@ export default function App() {
   const [senderPhone, setSenderPhone] = useState('');
   const [selectedProgram, setSelectedProgram] = useState('B.A. (Undergraduate)');
   const [inquiryMessage, setInquiryMessage] = useState('');
-  const [inquirySubmitted, setInquirySubmitted] = useState(false);
+  const [inquirySubmitting, setInquirySubmitting] = useState(false);
+  const [inquiryError, setInquiryError] = useState<string | null>(null);
+  const [submittedRecord, setSubmittedRecord] = useState<{
+    id: string;
+    name: string;
+    course: string;
+    sheetSynced: boolean;
+  } | null>(null);
 
   const { scrollY, scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -141,13 +148,58 @@ export default function App() {
     });
   }, [courseFilter, courseQuery]);
 
-  const handleInquirySubmit = (e: FormEvent) => {
+  const handleInquirySubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!senderName.trim() || !senderPhone.trim()) return;
-    setInquirySubmitted(true);
-    setSenderName('');
-    setSenderPhone('');
-    setInquiryMessage('');
+    const trimmedName = senderName.trim();
+    const trimmedPhone = senderPhone.trim();
+    const trimmedMessage = inquiryMessage.trim();
+    if (!trimmedName || !trimmedPhone || inquirySubmitting) return;
+
+    setInquirySubmitting(true);
+    setInquiryError(null);
+
+    try {
+      const response = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: trimmedName,
+          phone: trimmedPhone,
+          course: selectedProgram,
+          message: trimmedMessage,
+        }),
+      });
+
+      const data = (await response.json()) as {
+        ok?: boolean;
+        id?: string;
+        sheetSynced?: boolean;
+        error?: string;
+      };
+
+      if (!response.ok || !data.ok) {
+        setInquiryError(
+          data.error || 'Could not submit inquiry. Please verify your details and try again.'
+        );
+        return;
+      }
+
+      setSubmittedRecord({
+        id: data.id || 'RECORDED',
+        name: trimmedName,
+        course: selectedProgram,
+        sheetSynced: Boolean(data.sheetSynced),
+      });
+      setSenderName('');
+      setSenderPhone('');
+      setInquiryMessage('');
+    } catch {
+      setInquiryError(
+        `Unable to reach the server right now. You can call ${CONTACT_INFO.contactPhone} or email ${CONTACT_INFO.contactEmail}.`
+      );
+    } finally {
+      setInquirySubmitting(false);
+    }
   };
 
   return (
@@ -1030,7 +1082,7 @@ export default function App() {
                   </p>
 
                   <AnimatePresence mode="wait">
-                    {inquirySubmitted ? (
+                    {submittedRecord ? (
                       <motion.div
                         key="inquiry-success"
                         initial={{ opacity: 0, scale: 0.98 }}
@@ -1039,16 +1091,23 @@ export default function App() {
                         transition={{ duration: 0.2 }}
                         className="p-5 bg-emerald-50 border border-emerald-200 rounded-lg space-y-3"
                       >
-                        <div className="flex items-center gap-2 text-emerald-900 font-semibold text-sm">
-                          <CheckCircle2 className="w-5 h-5 text-emerald-700" aria-hidden="true" />
-                          Inquiry Recorded
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 text-emerald-900 font-semibold text-sm">
+                            <CheckCircle2 className="w-5 h-5 text-emerald-700" aria-hidden="true" />
+                            Inquiry Submitted
+                          </div>
+                          <span className="font-mono text-xs text-emerald-800">
+                            Ref: {submittedRecord.id}
+                          </span>
                         </div>
                         <p className="text-sm text-emerald-900 leading-relaxed">
-                          Thank you for contacting {CONTACT_INFO.instituteName}. For urgent queries, please call {CONTACT_INFO.contactPhone} or email {CONTACT_INFO.contactEmail}.
+                          Thank you, {submittedRecord.name}. Your admission inquiry for{' '}
+                          <span className="font-medium">{submittedRecord.course}</span> has been recorded
+                          {submittedRecord.sheetSynced ? ' in our Google Sheet' : ''}. For urgent queries, please call {CONTACT_INFO.contactPhone}.
                         </p>
                         <button
                           type="button"
-                          onClick={() => setInquirySubmitted(false)}
+                          onClick={() => setSubmittedRecord(null)}
                           className="px-4 py-2 text-xs font-semibold text-white bg-[#1E3A8A] hover:bg-[#172554] active:scale-[0.98] rounded-lg transition-all"
                         >
                           Send Another Inquiry
@@ -1064,6 +1123,15 @@ export default function App() {
                         onSubmit={handleInquirySubmit}
                         className="space-y-3.5"
                       >
+                        {inquiryError && (
+                          <div
+                            role="alert"
+                            className="p-3 text-xs font-medium text-red-900 bg-red-50 border border-red-200 rounded-lg"
+                          >
+                            {inquiryError}
+                          </div>
+                        )}
+
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                           <div>
                             <label
@@ -1076,6 +1144,7 @@ export default function App() {
                               id="inquiry-name"
                               type="text"
                               required
+                              maxLength={100}
                               value={senderName}
                               onChange={(e) => setSenderName(e.target.value)}
                               placeholder="Enter full name"
@@ -1094,6 +1163,7 @@ export default function App() {
                               id="inquiry-phone"
                               type="tel"
                               required
+                              maxLength={15}
                               value={senderPhone}
                               onChange={(e) => setSenderPhone(e.target.value)}
                               placeholder="Enter 10-digit mobile number"
@@ -1135,6 +1205,7 @@ export default function App() {
                           <textarea
                             id="inquiry-message"
                             rows={3}
+                            maxLength={1000}
                             value={inquiryMessage}
                             onChange={(e) => setInquiryMessage(e.target.value)}
                             placeholder="Ask about admission dates, scholarships (Gaon Ki Beti / SC-ST-OBC), bus route, or NEP 2020 library..."
@@ -1152,9 +1223,10 @@ export default function App() {
                           </a>
                           <button
                             type="submit"
-                            className="w-full sm:w-auto px-5 py-2.5 text-sm font-semibold text-white bg-[#1E3A8A] hover:bg-[#172554] active:scale-[0.98] rounded-lg transition-all duration-150 whitespace-nowrap shrink-0"
+                            disabled={inquirySubmitting}
+                            className="w-full sm:w-auto px-5 py-2.5 text-sm font-semibold text-white bg-[#1E3A8A] hover:bg-[#172554] disabled:opacity-60 active:scale-[0.98] rounded-lg transition-all duration-150 whitespace-nowrap shrink-0"
                           >
-                            Submit Inquiry
+                            {inquirySubmitting ? 'Submitting...' : 'Submit Inquiry'}
                           </button>
                         </div>
                       </motion.form>
