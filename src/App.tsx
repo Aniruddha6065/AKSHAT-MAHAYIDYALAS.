@@ -1,12 +1,5 @@
 import { useMemo, useState } from 'react';
-import {
-  AlertTriangle,
-  ArrowUpRight,
-  Download,
-  Search,
-  Wrench,
-  X,
-} from 'lucide-react';
+import { Download, Search, FileCode2 } from 'lucide-react';
 import {
   COURSES,
   DEFAULT_HOSTINGER_NOTICE,
@@ -28,7 +21,6 @@ export default function App() {
   const [courseFilter, setCourseFilter] = useState<CourseFilter>('ALL');
   const [courseQuery, setCourseQuery] = useState('');
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
-  const [showErrorModalPreview, setShowErrorModalPreview] = useState(true);
 
   const [hostingerConfig, setHostingerConfig] = useState<HostingerExportConfig>({
     etaText: DEFAULT_HOSTINGER_NOTICE.etaText,
@@ -75,7 +67,7 @@ export default function App() {
             href="#top"
             className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-stone-900 whitespace-nowrap shrink-0"
           >
-            AKSHAT MAHAYIDYALAS
+            AKSHAT MAHAYIDYALAY
           </a>
 
           {/* Zone 2: 5 concise single-line navigation links */}
@@ -87,7 +79,7 @@ export default function App() {
               href="#profile"
               className="hover:text-[#1E3A8A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
-              Profile
+              About Us
             </a>
             <a
               href="#courses"
@@ -109,9 +101,9 @@ export default function App() {
             </a>
             <a
               href="#update-label"
-              className="hover:text-[#9A3412] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#1E3A8A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
-              Update Label
+              Updates
             </a>
           </nav>
 
@@ -122,52 +114,11 @@ export default function App() {
               onClick={() => setIsUpdateModalOpen(true)}
               className="px-4 py-2 text-xs font-semibold text-white bg-[#1E3A8A] hover:bg-[#172554] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
-              Update &amp; Server
+              Update Website
             </button>
           </div>
         </div>
       </header>
-
-      {/* Hostinger Hosting Error & Under-Development Notice Strip */}
-      <div
-        role="status"
-        className="bg-amber-50 border-b border-amber-200 text-amber-950"
-      >
-        <div className="max-w-6xl mx-auto px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <AlertTriangle
-              className="w-5 h-5 text-amber-800 shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-            <div className="text-sm leading-snug">
-              <span className="font-semibold">
-                Prototype Website Notice:
-              </span>{' '}
-              <span className="text-amber-900">
-                This website is a prototype and is already deployed on the server. The original website with official data will be deployed within{' '}
-                <strong className="font-semibold">2–3 days</strong> (delayed due to a server error).
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4 shrink-0 self-start md:self-center">
-            <button
-              type="button"
-              onClick={() => setShowErrorModalPreview(true)}
-              className="text-xs font-semibold text-[#1E3A8A] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
-            >
-              View Notice Pop-up
-            </button>
-            <a
-              href="#update-label"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9A3412] hover:text-[#7C2D12] underline underline-offset-4 whitespace-nowrap shrink-0"
-            >
-              Update Label
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </div>
 
       {/* Main Single-Page Content */}
       <main>
@@ -181,7 +132,7 @@ export default function App() {
                 </p>
 
                 <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-stone-900 leading-[1.12] [text-wrap:balance]">
-                  AKSHAT MAHAYIDYALAS
+                  AKSHAT MAHAYIDYALAY
                 </h1>
 
                 <p className="text-base text-stone-700 leading-relaxed max-w-prose">
@@ -197,10 +148,10 @@ export default function App() {
                   Explore UG &amp; PG Courses
                 </a>
                 <a
-                  href="#update-label"
+                  href="#facilities"
                   className="px-5 py-2.5 text-sm font-medium text-stone-800 bg-white border border-stone-300 hover:bg-stone-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
-                  Update Website &amp; Notice
+                  Library &amp; Labs
                 </a>
               </div>
             </div>
@@ -210,12 +161,12 @@ export default function App() {
                 <div className="aspect-[16/9] lg:h-full rounded-lg overflow-hidden border border-stone-200 bg-[#EFECE6]">
                   <ResilientImage
                     src={INSTITUTE_IMAGES.campusHero}
-                    alt="Main academic campus building and manicured lawns of AKSHAT MAHAYIDYALAS"
-                    fallbackTitle="AKSHAT MAHAYIDYALAS Main Campus"
+                    alt="Main academic campus building and manicured lawns of AKSHAT MAHAYIDYALAY in Sitpur, Satna"
+                    fallbackTitle="AKSHAT MAHAYIDYALAY — Sitpur, Satna Campus"
                   />
                 </div>
                 <figcaption className="text-xs font-serif italic text-stone-500 mt-2.5">
-                  Fig. 1 — Main Academic Block and Campus Grounds, AKSHAT MAHAYIDYALAS.
+                  Fig. 1 — Main Academic Block and Campus Grounds, AKSHAT MAHAYIDYALAY (Gram Panchayat Sitpur, Satna).
                 </figcaption>
               </figure>
             </div>
@@ -257,10 +208,10 @@ export default function App() {
 
               <blockquote className="py-6 my-4 border-y border-stone-200">
                 <p className="font-serif italic text-xl text-stone-800 leading-relaxed">
-                  &ldquo;{INSTITUTE_PROFILE.principalNote}&rdquo;
+                  &ldquo;{INSTITUTE_PROFILE.directorNote}&rdquo;
                 </p>
                 <footer className="mt-3 text-xs font-medium uppercase tracking-wider text-stone-500">
-                  Office of the Principal · AKSHAT MAHAYIDYALAS
+                  Office of the Director · AKSHAT MAHAYIDYALAY, Sitpur (Satna)
                 </footer>
               </blockquote>
             </div>
@@ -304,7 +255,7 @@ export default function App() {
                 Undergraduate &amp; Postgraduate Courses
               </h2>
               <p className="text-sm text-stone-600 leading-relaxed">
-                Structured degree programs spanning Humanities, Natural Sciences, Commerce, Management, and Computer Applications.
+                Undergraduate (B.A., B.Sc., B.Com.) and Postgraduate / Diploma (M.A., M.S.W., P.G.D.C.A.) programs affiliated to Awadhesh Pratap Singh University, Rewa (M.P.).
               </p>
             </div>
 
@@ -383,7 +334,6 @@ export default function App() {
                   className="bg-white border border-stone-200 rounded-lg p-6 flex flex-col justify-between gap-5"
                 >
                   <div className="space-y-3">
-                    {/* Clean unboxed metadata with typographic separators (no pills) */}
                     <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
                       <span className="font-mono text-stone-600">{course.code}</span>
                       <span aria-hidden="true">·</span>
@@ -393,7 +343,9 @@ export default function App() {
                           : 'Postgraduate (PG)'}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span>{course.duration}</span>
+                      <span>
+                        {course.duration} · Degree Date: {course.degreeDate}
+                      </span>
                     </div>
 
                     <h3 className="font-serif text-xl font-semibold text-stone-900">
@@ -418,7 +370,7 @@ export default function App() {
           )}
         </section>
 
-        {/* Section 03: Library Facility, Laboratories & Seminar Hall */}
+        {/* Section 03: Library Facility & Laboratories */}
         <section
           id="facilities"
           className="max-w-6xl mx-auto px-6 py-16 border-b border-stone-200"
@@ -428,10 +380,10 @@ export default function App() {
               03. Campus Infrastructure
             </p>
             <h2 className="font-serif text-3xl font-semibold text-stone-900 [text-wrap:balance]">
-              Central Library, Laboratories &amp; Seminar Hall
+              Library Facility, Science Lab &amp; Computer Lab
             </h2>
             <p className="text-sm text-stone-600 leading-relaxed">
-              Academic spaces built for focused reading, supervised scientific experimentation, and collaborative seminars.
+              Free NEP 2020 course textbooks managed by the College Librarian, alongside dedicated Science and Computer Laboratories.
             </p>
           </div>
 
@@ -512,7 +464,7 @@ export default function App() {
                   Social Activities &amp; Community Outreach
                 </h2>
                 <p className="text-sm text-stone-600 leading-relaxed max-w-prose">
-                  Beyond classroom academics, students actively participate in environmental, cultural, and civic welfare initiatives throughout the year.
+                  Beyond classroom academics, students actively participate in environmental, cultural, and civic welfare initiatives across Sitpur and nearby villages.
                 </p>
               </div>
 
@@ -540,26 +492,26 @@ export default function App() {
                 <div className="aspect-[4/3] lg:h-full rounded-lg overflow-hidden border border-stone-200 bg-[#EFECE6]">
                   <ResilientImage
                     src={INSTITUTE_IMAGES.socialActivities}
-                    alt="Students organizing community book drive and planting saplings on campus"
-                    fallbackTitle="Social Activities & NSS Outreach"
+                    alt="Village tree plantation, cleanliness, voter awareness, and health camps by AKSHAT MAHAYIDYALAY"
+                    fallbackTitle="Social Activities · Village & Gram Panchayat Outreach"
                   />
                 </div>
                 <figcaption className="text-xs font-serif italic text-stone-500 mt-2.5">
-                  Fig. 5 — Student volunteers leading the campus book drive and sapling plantation campaign.
+                  Fig. 5 — Rural outreach, tree plantation, cleanliness, and Health Camp activities.
                 </figcaption>
               </figure>
             </div>
           </div>
         </section>
 
-        {/* Section 05: Website Update Label & Hostinger Deployment */}
+        {/* Section 05: Website Management & Simple HTML Export */}
         <section id="update-label" className="max-w-6xl mx-auto px-6 py-16">
           <div className="bg-white border border-stone-300 rounded-xl p-8 md:p-10 space-y-6">
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-6 border-b border-stone-200">
               <div className="space-y-2 max-w-2xl">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#9A3412]">
-                  <Wrench className="w-4 h-4" aria-hidden="true" />
-                  <span>05. Website Update Label · Server Status</span>
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#1E3A8A]">
+                  <FileCode2 className="w-4 h-4" aria-hidden="true" />
+                  <span>05. Website Update Label · Institute Portal</span>
                 </div>
                 <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-stone-900">
                   {DEFAULT_HOSTINGER_NOTICE.headline}
@@ -583,7 +535,7 @@ export default function App() {
                   onClick={() => setIsUpdateModalOpen(true)}
                   className="px-5 py-2.5 text-sm font-medium text-stone-800 bg-[#FBF9F5] border border-stone-300 hover:bg-stone-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
-                  Edit Notice &amp; View Code
+                  Edit Details &amp; View Code
                 </button>
               </div>
             </div>
@@ -591,25 +543,25 @@ export default function App() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
               <div className="space-y-1">
                 <p className="text-xs font-medium text-stone-500">
-                  Current Server Error
+                  University Affiliation
                 </p>
                 <p className="font-medium text-stone-900">
-                  {DEFAULT_HOSTINGER_NOTICE.errorCode}
+                  APS University, Rewa (M.P.)
                 </p>
                 <p className="text-xs text-stone-600">
-                  Domain already connected to the server; awaiting final file upload.
+                  Founded 2019–20 for rural undergraduate and postgraduate education.
                 </p>
               </div>
 
               <div className="space-y-1">
                 <p className="text-xs font-medium text-stone-500">
-                  Update Window
+                  Website Format
                 </p>
                 <p className="font-medium text-stone-900">
                   {hostingerConfig.etaText}
                 </p>
                 <p className="text-xs text-stone-600">
-                  Plain HTML + JavaScript format for quick updates inside Server File Manager.
+                  Simple HTML + JavaScript export ready for quick updates.
                 </p>
               </div>
 
@@ -634,16 +586,16 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-stone-600">
           <div className="space-y-1">
             <p className="font-serif text-base font-semibold text-stone-900">
-              AKSHAT MAHAYIDYALAS
+              AKSHAT MAHAYIDYALAY
             </p>
             <p>
-              {hostingerConfig.address} · {hostingerConfig.contactEmail}
+              {hostingerConfig.address} · Affiliated to APS University, Rewa (M.P.) · {hostingerConfig.contactEmail}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-5">
             <a href="#profile" className="hover:text-stone-900">
-              Profile
+              About Us
             </a>
             <a href="#courses" className="hover:text-stone-900">
               Courses
@@ -661,74 +613,12 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Optional Error Overlay Preview (triggered only from Update Panel) */}
-      {showErrorModalPreview && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/75 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Server Error Preview"
-        >
-          <div className="max-w-lg w-full bg-white border border-stone-300 rounded-xl p-8 shadow-2xl space-y-5">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-2.5 text-[#9A3412]">
-                <AlertTriangle className="w-5 h-5" aria-hidden="true" />
-                <span className="text-xs font-semibold uppercase tracking-wider">
-                  {DEFAULT_HOSTINGER_NOTICE.errorCode}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowErrorModalPreview(false)}
-                aria-label="Close error preview"
-                className="p-1.5 text-stone-500 hover:text-stone-900 rounded-md"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-3">
-              <h2 className="font-serif text-2xl font-semibold text-stone-900">
-                AKSHAT MAHAYIDYALAS — Prototype Website
-              </h2>
-              <p className="text-sm text-stone-700 leading-relaxed">
-                This website is currently a <strong>prototype</strong>. The website is already deployed on the server, and the <strong>original website with original institute data</strong> is going to be deployed within <strong>two to three days</strong>.
-              </p>
-              <p className="text-sm text-[#9A3412] bg-amber-50 border border-amber-200 rounded-lg px-3.5 py-2.5 leading-relaxed">
-                Due to a server error, full deployment is taking additional time. Current degree dates and library volume figures shown on this prototype are marked as <strong className="font-mono">000</strong> until original data goes live.
-              </p>
-            </div>
-
-            <div className="p-3.5 bg-[#FBF9F5] border border-stone-200 rounded-lg text-xs text-stone-600 space-y-1">
-              <p>
-                <strong>Admissions Contact:</strong> {hostingerConfig.contactEmail}
-              </p>
-              <p>
-                <strong>Office Hours:</strong> Mon–Sat, 08:30 AM – 04:00 PM
-              </p>
-            </div>
-
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={() => setShowErrorModalPreview(false)}
-                className="px-4 py-2 text-xs font-semibold text-white bg-[#1E3A8A] hover:bg-[#172554] rounded-lg transition-colors"
-              >
-                Continue to Prototype Website
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Hostinger Export & Update Drawer Modal */}
+      {/* Website Export & Update Drawer Modal */}
       <HostingerUpdateModal
         isOpen={isUpdateModalOpen}
         onClose={() => setIsUpdateModalOpen(false)}
         config={hostingerConfig}
         onUpdateConfig={setHostingerConfig}
-        showErrorModalPreview={showErrorModalPreview}
-        onToggleErrorModalPreview={setShowErrorModalPreview}
       />
     </div>
   );

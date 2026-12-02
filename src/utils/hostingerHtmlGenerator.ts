@@ -25,7 +25,7 @@ export function generateSimpleHostingerHtml(config: HostingerExportConfig): stri
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AKSHAT MAHAYIDYALAS — Under Development</title>
+  <title>AKSHAT MAHAYIDYALAY — Official Website</title>
   <style>
     /* Simple, clean styles — easy to read and edit */
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,32 +61,6 @@ export function generateSimpleHostingerHtml(config: HostingerExportConfig): stri
     }
     nav a:hover { color: #1e3a8a; text-decoration: underline; }
 
-    /* Server Maintenance / Error Notice Banner */
-    .notice-bar {
-      background-color: #fffbeb;
-      border-bottom: 1px solid #fde68a;
-      padding: 16px 0;
-    }
-    .notice-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .notice-title {
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      font-weight: bold;
-      color: #92400e;
-      margin-bottom: 4px;
-    }
-    .notice-text {
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      color: #78350f;
-      max-width: 760px;
-    }
     .btn {
       display: inline-block;
       font-family: Arial, sans-serif;
@@ -132,150 +106,81 @@ export function generateSimpleHostingerHtml(config: HostingerExportConfig): stri
       background: #f3efe7;
       border: 1px solid #e7e2d8;
       border-radius: 8px;
-      padding: 24px;
+      padding: 28px;
       text-align: center;
       margin-bottom: 14px;
-    }
-    .photo-box img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 6px;
-      display: block;
-      margin: 0 auto 10px auto;
     }
     .filter-row { margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
     .meta { font-family: Arial, sans-serif; font-size: 13px; color: #57534e; margin-bottom: 8px; }
 
     /* Footer */
     footer { padding: 32px 0; font-family: Arial, sans-serif; font-size: 13px; color: #57534e; }
-
-    /* Opening Prototype Pop-up */
-    .popup-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(28, 25, 23, 0.72);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 999;
-    }
-    .popup-card {
-      background: #ffffff;
-      border: 1px solid #d6d3d1;
-      border-radius: 10px;
-      max-width: 500px;
-      width: 100%;
-      padding: 28px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-    }
-    .popup-badge {
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      font-weight: bold;
-      color: #9a3412;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 8px;
-    }
   </style>
 </head>
 <body>
 
-  <!-- OPENING PROTOTYPE POP-UP -->
-  <div id="prototype-popup" class="popup-backdrop" role="dialog" aria-modal="true">
-    <div class="popup-card">
-      <div class="popup-badge">Prototype Notice · Server Error</div>
-      <h2 style="margin-bottom: 10px;">AKSHAT MAHAYIDYALAS — Prototype Website</h2>
-      <p>
-        This website is a <strong>prototype</strong>. The website is already deployed on the server, and the <strong>original website with original data</strong> is going to be deployed within <strong>2 to 3 days</strong>.
-      </p>
-      <p style="background: #fffbeb; border: 1px solid #fde68a; padding: 10px 12px; border-radius: 6px; font-size: 14px; color: #78350f;">
-        Due to a server error, this update is taking additional time. Degree dates and library volume figures are set to <strong>000</strong> as prototype placeholders.
-      </p>
-      <div style="text-align: right; margin-top: 16px;">
-        <button class="btn" onclick="closePrototypePopup()">Continue to Prototype</button>
-      </div>
-    </div>
-  </div>
-
   <!-- 1. TOP NAVIGATION -->
   <header>
     <div class="container nav-wrap">
-      <a href="#top" class="brand">AKSHAT MAHAYIDYALAS</a>
+      <a href="#top" class="brand">AKSHAT MAHAYIDYALAY</a>
       <nav>
-        <a href="#profile">College Profile</a>
-        <a href="#courses">UG &amp; PG Courses</a>
+        <a href="#profile">About Us</a>
+        <a href="#courses">Courses</a>
         <a href="#facilities">Library &amp; Lab</a>
         <a href="#activities">Social Activities</a>
-        <a href="#update-label">Update Website</a>
+        <a href="#update-label">Updates</a>
       </nav>
     </div>
   </header>
 
-  <!-- 2. SERVER ERROR / UNDER DEVELOPMENT NOTICE -->
-  <div class="notice-bar" id="top">
-    <div class="container notice-box">
-      <div>
-        <div class="notice-title">PROTOTYPE NOTICE: Website Already Deployed — Server Error (Updating in 2–3 Days)</div>
-        <div class="notice-text">
-          This website for <strong>AKSHAT MAHAYIDYALAS</strong> is a prototype. It is already deployed on the server, and the original website with original data will be deployed within <strong>2 to 3 days</strong> (${eta}). Due to a server error, this is taking time.
-        </div>
-      </div>
-      <a href="#update-label" class="btn">Update Label</a>
-    </div>
-  </div>
-
-  <!-- 3. INTRODUCTION & CAMPUS PHOTO -->
-  <section>
+  <!-- 2. INTRODUCTION & CAMPUS PHOTO -->
+  <section id="top">
     <div class="container grid-2">
       <div>
-        <p class="meta">Official Sample Homepage · ${eta}</p>
-        <h1>Welcome to AKSHAT MAHAYIDYALAS</h1>
+        <p class="meta">Affiliated to Awadhesh Pratap Singh University, Rewa (M.P.) · ${eta}</p>
+        <h1>AKSHAT MAHAYIDYALAY</h1>
         <p>
-          AKSHAT MAHAYIDYALAS is a higher education institute dedicated to undergraduate and postgraduate studies in Arts, Science, Commerce, and Computer Applications.
-        </p>
-        <p>
-          While our full portal is undergoing updates over the next 2–3 days, visitors and students can review our college profile, degree courses, library, laboratory facilities, and campus activities on this page.
+          Akshat College was founded in 2019–20 with the aim of providing rural education to the poor and improving the level of education in rural areas—ensuring that the sons and daughters of rural areas do not have to travel to distant cities for education.
         </p>
       </div>
-      <div class="photo-box" style="background: #fffbeb; border-color: #fde68a;">
-        <p class="sans" style="font-size: 12px; font-weight: bold; color: #9a3412; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
-          Server Error · Image Unavailable
-        </p>
-        <h3 style="margin-bottom: 8px;">Campus Photo — AKSHAT MAHAYIDYALAS</h3>
-        <p class="sans" style="font-size: 13px; color: #78350f; max-width: 420px; margin: 0 auto;">
-          This website is a prototype already deployed on the server. Due to a server error, original photos and data will be updated within <strong>2 to 3 days</strong>.
-        </p>
+      <div class="photo-box">
+        <!-- EDIT HERE: Upload your campus photo as campus.jpg in your server public_html folder -->
+        <svg width="80" height="56" viewBox="0 0 80 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="6" y="20" width="68" height="30" stroke="#78716c" stroke-width="2" fill="#fbf9f5"/>
+          <polygon points="40,6 4,20 76,20" stroke="#78716c" stroke-width="2" fill="#e7e2d8"/>
+          <rect x="33" y="32" width="14" height="18" stroke="#78716c" stroke-width="2"/>
+        </svg>
+        <p class="meta" style="margin-top: 10px;">Campus Main Building — AKSHAT MAHAYIDYALAY</p>
+        <p class="sans" style="font-size: 12px; color: #78716c;">Gram Panchayat Sitpur, 8 km from Satna (M.P.)</p>
       </div>
     </div>
   </section>
 
-  <!-- 4. COLLEGE PROFILE -->
+  <!-- 3. COLLEGE PROFILE -->
   <section id="profile">
     <div class="container">
-      <h2>College Profile</h2>
+      <h2>College Profile &amp; Director&apos;s Vision</h2>
       <p>
-        AKSHAT MAHAYIDYALAS focuses on disciplined classroom teaching, practical laboratory training, and moral values. Students from both urban and nearby rural regions learn together in a supportive academic environment.
+        Akshat Mahavidyalaya is located 8 km from Satna in Gram Panchayat Sitpur (Madhya Pradesh) and is affiliated with Awadhesh Pratap Singh University, Rewa.
       </p>
       <div class="grid-3" style="margin-top: 20px;">
         <div class="card">
-          <h3>Academic Programs</h3>
-          <p>Undergraduate (3 Years) &amp; Postgraduate (2 Years) degree courses.</p>
+          <h3>Affiliation &amp; Founding</h3>
+          <p>Founded in 2019–20 · Affiliated to Awadhesh Pratap Singh University, Rewa (M.P.).</p>
         </div>
         <div class="card">
-          <h3>Campus Hours</h3>
-          <p>Monday to Saturday, 08:30 AM to 04:00 PM.</p>
+          <h3>Location</h3>
+          <p>${address}</p>
         </div>
         <div class="card">
-          <h3>Admissions Desk</h3>
-          <p>${address}<br />Email: ${email}</p>
+          <h3>Contact</h3>
+          <p>Email: ${email}<br />Phone: ${phone}</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. COURSES (UNDERGRADUATE & POSTGRADUATE) WITH SIMPLE JAVASCRIPT FILTER -->
+  <!-- 4. COURSES (UNDERGRADUATE & POSTGRADUATE) -->
   <section id="courses">
     <div class="container">
       <h2>Courses Available (UG &amp; PG)</h2>
@@ -289,89 +194,85 @@ export function generateSimpleHostingerHtml(config: HostingerExportConfig): stri
 
       <div class="grid-3" id="course-list">
         <div class="card course-item" data-level="UG">
-          <p class="meta">Undergraduate · Degree Date: 000</p>
+          <p class="meta">Undergraduate · 3 Years · Degree Date: 000</p>
           <h3>Bachelor of Arts (B.A.)</h3>
-          <p>Hindi, English, History, Political Science, Sociology, Economics.</p>
+          <p>Undergraduate Arts &amp; Humanities program as per NEP 2020.</p>
         </div>
         <div class="card course-item" data-level="UG">
-          <p class="meta">Undergraduate · Degree Date: 000</p>
+          <p class="meta">Undergraduate · 3 Years · Degree Date: 000</p>
           <h3>Bachelor of Science (B.Sc.)</h3>
-          <p>Physics, Chemistry, Mathematics, Botany, Zoology.</p>
+          <p>Undergraduate Science degree with supervised Science Lab practicals.</p>
         </div>
         <div class="card course-item" data-level="UG">
-          <p class="meta">Undergraduate · Degree Date: 000</p>
+          <p class="meta">Undergraduate · 3 Years · Degree Date: 000</p>
           <h3>Bachelor of Commerce (B.Com.)</h3>
-          <p>Accounting, Business Law, Taxation, Corporate Finance.</p>
-        </div>
-        <div class="card course-item" data-level="UG">
-          <p class="meta">Undergraduate · Degree Date: 000</p>
-          <h3>B.C.A. &amp; B.B.A.</h3>
-          <p>Programming, Web Design, Databases, and Business Management.</p>
+          <p>Undergraduate Commerce &amp; Accounting degree program.</p>
         </div>
         <div class="card course-item" data-level="PG">
-          <p class="meta">Postgraduate · Degree Date: 000</p>
+          <p class="meta">Postgraduate · 2 Years · Degree Date: 000</p>
           <h3>Master of Arts (M.A.)</h3>
-          <p>Specializations in History, Political Science, and Sociology.</p>
+          <p>Postgraduate Humanities program under APS University, Rewa.</p>
         </div>
         <div class="card course-item" data-level="PG">
-          <p class="meta">Postgraduate · Degree Date: 000</p>
-          <h3>Master of Science (M.Sc.) &amp; M.Com.</h3>
-          <p>Advanced studies in Science disciplines and Financial Management.</p>
+          <p class="meta">Postgraduate · 2 Years · Degree Date: 000</p>
+          <h3>Master of Social Work (M.S.W.)</h3>
+          <p>Rural development, social welfare, and community fieldwork.</p>
+        </div>
+        <div class="card course-item" data-level="PG">
+          <p class="meta">Postgraduate Diploma · 1 Year · Degree Date: 000</p>
+          <h3>P.G.D.C.A.</h3>
+          <p>Post Graduate Diploma in Computer Applications with Computer Lab training.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. LIBRARY & LABORATORY FACILITIES -->
+  <!-- 5. LIBRARY & LABORATORY FACILITIES -->
   <section id="facilities">
     <div class="container">
       <h2>Library &amp; Laboratory Facilities</h2>
       <div class="grid-2" style="margin-top: 16px;">
         <div class="card">
-          <h3>Central Library Facility (Volume: 000)</h3>
+          <h3>Central Library (Volume: 000)</h3>
           <p>
-            Library Volume: 000 textbooks, reference books, university question banks, daily newspapers, and a quiet 140-seat reading room open Monday through Saturday.
+            Supervised by the College Librarian, all course books in the library are available free of cost from the college as per NEP 2020. Library Volume: 000.
           </p>
         </div>
         <div class="card">
-          <h3>Science &amp; Computer Laboratories</h3>
+          <h3>Science Lab &amp; Computer Lab</h3>
           <p>
-            Separate Physics, Chemistry, Botany, and Zoology practical labs along with a 45-computer lab for practical classes and student project work.
+            Dedicated Science Laboratory for B.Sc. practicals and Computer Laboratory supporting P.G.D.C.A. and digital training.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. SOCIAL ACTIVITIES -->
+  <!-- 6. SOCIAL ACTIVITIES -->
   <section id="activities">
     <div class="container">
-      <h2>Social Activities &amp; Student Life</h2>
+      <h2>Social Activities &amp; Rural Outreach</h2>
       <div class="grid-2" style="margin-top: 16px;">
         <div class="card">
-          <h3>NSS &amp; Community Service</h3>
-          <p>Cleanliness drives, literacy outreach, and annual blood donation camps organized with local health centers.</p>
+          <h3>Tree Plantation &amp; Cleanliness</h3>
+          <p>Planting trees in surrounding villages and conducting cleanliness campaigns across Gram Panchayat Sitpur.</p>
         </div>
         <div class="card">
-          <h3>Tree Plantation &amp; Cultural Meet</h3>
-          <p>Annual green campus plantation drive, sports tournaments, debates, and cultural celebrations.</p>
+          <h3>Voter Awareness &amp; Health Camps</h3>
+          <p>Creating voter awareness in the village Gram Panchayat and organizing community Health &amp; Jal awareness camps.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 8. UPDATE WEBSITE LABEL (FOR ADMIN USE) -->
+  <!-- 7. WEBSITE UPDATES -->
   <section id="update-label">
     <div class="container">
-      <div class="card" style="background: #fffbeb; border-color: #fde68a;">
-        <h2>Website Update &amp; Maintenance Label</h2>
-        <p>
-          <strong>Current Server Status:</strong> Already hosted on server, temporary setup error reported. Full update scheduled within 2–3 days.
+      <div class="card">
+        <h2>Admissions &amp; Website Updates</h2>
+        <p id="status-preview" class="sans" style="font-size: 14px; color: #57534e;">
+          Contact the Administrative Office at ${address} for admissions and course notices.
         </p>
-        <p id="status-preview" class="sans" style="font-size: 14px; color: #78350f;">
-          To update this page later: Open Server File Manager &rarr; public_html &rarr; Edit index.html directly.
-        </p>
-        <button class="btn" onclick="showUpdateReminder()">Check Update Checklist</button>
       </div>
     </div>
   </section>
@@ -379,22 +280,13 @@ export function generateSimpleHostingerHtml(config: HostingerExportConfig): stri
   <!-- FOOTER -->
   <footer>
     <div class="container">
-      <p><strong>AKSHAT MAHAYIDYALAS</strong> · ${address} · Phone: ${phone} · Email: ${email}</p>
-      <p>Temporary Under-Development Page · Full Portal Update Within 2–3 Days.</p>
+      <p><strong>AKSHAT MAHAYIDYALAY</strong> · ${address} · Phone: ${phone} · Email: ${email}</p>
+      <p>Affiliated to Awadhesh Pratap Singh University, Rewa (M.P.) · Founded 2019–20.</p>
     </div>
   </footer>
 
   <!-- SIMPLE VANILLA JAVASCRIPT -->
   <script>
-    // Close opening prototype notice popup
-    function closePrototypePopup() {
-      var popup = document.getElementById('prototype-popup');
-      if (popup) {
-        popup.style.display = 'none';
-      }
-    }
-
-    // Filter UG and PG courses
     function filterCourses(level, clickedBtn) {
       var cards = document.querySelectorAll('.course-item');
       for (var i = 0; i < cards.length; i++) {
@@ -406,18 +298,11 @@ export function generateSimpleHostingerHtml(config: HostingerExportConfig): stri
         }
       }
 
-      // Update active button style
       var buttons = document.querySelectorAll('.filter-row .btn');
       for (var j = 0; j < buttons.length; j++) {
         buttons[j].classList.remove('active');
       }
       clickedBtn.classList.add('active');
-    }
-
-    // Simple interactive reminder inside the Update Label section
-    function showUpdateReminder() {
-      var box = document.getElementById('status-preview');
-      box.innerHTML = 'Checklist: 1) Add real campus photos in public_html/images. 2) Confirm final admission dates. 3) Remove the temporary error notice banner once testing passes.';
     }
   </script>
 

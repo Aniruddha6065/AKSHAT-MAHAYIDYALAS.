@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, Download, Copy, Check, AlertTriangle, Code2 } from 'lucide-react';
+import { X, Download, Copy, Check, Code2 } from 'lucide-react';
 import { generateSimpleHostingerHtml, HostingerExportConfig } from '../utils/hostingerHtmlGenerator';
 
 interface HostingerUpdateModalProps {
@@ -7,8 +7,6 @@ interface HostingerUpdateModalProps {
   onClose: () => void;
   config: HostingerExportConfig;
   onUpdateConfig: (next: HostingerExportConfig) => void;
-  showErrorModalPreview: boolean;
-  onToggleErrorModalPreview: (show: boolean) => void;
 }
 
 export function HostingerUpdateModal({
@@ -16,8 +14,6 @@ export function HostingerUpdateModal({
   onClose,
   config,
   onUpdateConfig,
-  showErrorModalPreview,
-  onToggleErrorModalPreview,
 }: HostingerUpdateModalProps) {
   const [activeTab, setActiveTab] = useState<'deploy' | 'code'>('deploy');
   const [copied, setCopied] = useState(false);
@@ -53,19 +49,19 @@ export function HostingerUpdateModal({
       className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="hostinger-modal-title"
+      aria-labelledby="server-modal-title"
     >
       <div className="w-full max-w-3xl bg-[#FBF9F5] border border-stone-300 rounded-xl shadow-2xl overflow-hidden my-auto">
         <div className="flex items-center justify-between gap-4 px-6 py-4 bg-white border-b border-stone-200">
           <div>
             <p className="text-xs font-medium text-stone-500">
-              Website Maintenance &amp; Deployment
+              Website Management &amp; Export
             </p>
             <h2
-              id="hostinger-modal-title"
+              id="server-modal-title"
               className="font-serif text-xl font-semibold text-stone-900"
             >
-              AKSHAT MAHAYIDYALAS — Server Update Panel
+              AKSHAT MAHAYIDYALAY — Website Update Panel
             </h2>
           </div>
           <button
@@ -119,28 +115,13 @@ export function HostingerUpdateModal({
         <div className="p-6 max-h-[75vh] overflow-y-auto space-y-6">
           {activeTab === 'deploy' ? (
             <>
-              <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg flex items-start gap-3">
-                <AlertTriangle
-                  className="w-5 h-5 text-amber-800 shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <div className="text-sm text-amber-950 space-y-1">
-                  <p className="font-semibold">
-                    Current Server Notice: Website Already Hosted on Server (Temporary Error)
-                  </p>
-                  <p className="text-amber-900">
-                    Upload the downloaded <code className="font-mono text-xs bg-amber-100 px-1.5 py-0.5 rounded">index.html</code> file to your web server&apos;s <code className="font-mono text-xs bg-amber-100 px-1.5 py-0.5 rounded">public_html</code> folder. It uses simple HTML, CSS, and vanilla JavaScript so you can edit text or add campus photos within minutes over the next 2–3 days.
-                  </p>
-                </div>
-              </div>
-
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label
                     htmlFor="eta-input"
                     className="block text-xs font-medium text-stone-700 mb-1.5"
                   >
-                    Update Timeline Notice
+                    Campus Tagline / Subtitle
                   </label>
                   <input
                     id="eta-input"
@@ -208,32 +189,9 @@ export function HostingerUpdateModal({
                 </div>
               </div>
 
-              <div className="p-4 bg-white border border-stone-200 rounded-lg space-y-3">
-                <div className="flex items-center justify-between flex-wrap gap-3">
-                  <div>
-                    <h3 className="text-sm font-semibold text-stone-900">
-                      Visitor Error Notice Overlay
-                    </h3>
-                    <p className="text-xs text-stone-600">
-                      Show a full-screen hosting error &amp; 2–3 day maintenance notice card over the homepage, or dismiss it to browse the institute preview.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onToggleErrorModalPreview(!showErrorModalPreview);
-                      onClose();
-                    }}
-                    className="px-4 py-2 text-xs font-medium border border-stone-300 bg-stone-50 hover:bg-stone-100 text-stone-900 rounded-lg transition-colors whitespace-nowrap shrink-0"
-                  >
-                    {showErrorModalPreview ? 'Hide Error Overlay' : 'Preview Error Overlay'}
-                  </button>
-                </div>
-              </div>
-
               <div className="p-4 bg-[#F3EFE7] border border-stone-200 rounded-lg space-y-2">
                 <h3 className="text-sm font-semibold text-stone-900">
-                  3-Step Server Upload Guide (Under 1 Minute)
+                  3-Step Server Upload Guide
                 </h3>
                 <ol className="list-decimal list-inside text-sm text-stone-700 space-y-1.5">
                   <li>
@@ -243,7 +201,7 @@ export function HostingerUpdateModal({
                     Open your <strong>Server Control Panel &rarr; File Manager &rarr; public_html</strong>.
                   </li>
                   <li>
-                    Upload <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-stone-200">index.html</code> (replace the faulty file if present). You can edit any text right inside the server File Manager within 2–3 days.
+                    Upload <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-stone-200">index.html</code> to update the live site anytime.
                   </li>
                 </ol>
               </div>
@@ -253,7 +211,7 @@ export function HostingerUpdateModal({
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-2 text-xs text-stone-600">
                   <Code2 className="w-4 h-4 text-stone-500" aria-hidden="true" />
-                  <span>Single-file plain HTML + CSS + vanilla JavaScript (easy to edit)</span>
+                  <span>Single-file plain HTML + CSS + vanilla JavaScript</span>
                 </div>
                 <button
                   type="button"
