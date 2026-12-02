@@ -1,11 +1,23 @@
 import { FormEvent, useMemo, useState } from 'react';
-import { CheckCircle2, Mail, MapPin, Phone, Search, Clock } from 'lucide-react';
 import {
+  Building2,
+  CheckCircle2,
+  Clock,
+  Mail,
+  MapPin,
+  Phone,
+  Search,
+  X,
+} from 'lucide-react';
+import {
+  CAMPUS_GALLERY,
   CONTACT_INFO,
   COURSES,
   FACILITIES,
+  GalleryItem,
   INSTITUTE_IMAGES,
   INSTITUTE_PROFILE,
+  SCHOLARSHIPS_AND_DOCS,
   SOCIAL_ACTIVITIES,
 } from './data/instituteData';
 import { ResilientImage } from './components/ResilientImage';
@@ -15,6 +27,8 @@ type CourseFilter = 'ALL' | 'UG' | 'PG';
 export default function App() {
   const [courseFilter, setCourseFilter] = useState<CourseFilter>('ALL');
   const [courseQuery, setCourseQuery] = useState('');
+  const [selectedGalleryItem, setSelectedGalleryItem] =
+    useState<GalleryItem | null>(null);
 
   const [senderName, setSenderName] = useState('');
   const [senderPhone, setSenderPhone] = useState('');
@@ -50,13 +64,19 @@ export default function App() {
     <div id="top" className="min-h-screen bg-[#FBF9F5] text-[#1C1917]">
       {/* Top Bar Contract: strictly 3 zones separated by gap-8 */}
       <header className="sticky top-0 z-30 bg-[#FBF9F5]/95 backdrop-blur-sm border-b border-stone-200">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-element brand wordmark */}
+        <div className="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between gap-8">
+          {/* Zone 1: Brand mark with official Akshat logo */}
           <a
             href="#top"
-            className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-stone-900 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-3 font-serif text-lg sm:text-xl font-semibold tracking-tight text-stone-900 whitespace-nowrap shrink-0"
           >
-            AKSHAT MAHAYIDYALAY
+            <img
+              src={INSTITUTE_IMAGES.logo}
+              alt="Akshat Mahavidyalay Logo"
+              referrerPolicy="no-referrer"
+              className="h-9 w-auto rounded border border-stone-200 bg-white object-contain shrink-0"
+            />
+            <span>AKSHAT MAHAVIDYALAY</span>
           </a>
 
           {/* Zone 2: 4 concise single-line navigation links */}
@@ -104,17 +124,29 @@ export default function App() {
 
       {/* Main Single-Page Content */}
       <main>
-        {/* Hero Section: Campus Photo + Institute Introduction */}
+        {/* Hero Section: Campus Photo + Logo + Institute Introduction */}
         <section className="max-w-6xl mx-auto px-6 pt-12 pb-14 border-b border-stone-200">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             <div className="lg:col-span-5 flex flex-col justify-between gap-8">
               <div className="space-y-5">
-                <p className="text-xs font-medium uppercase tracking-widest text-stone-500">
-                  {INSTITUTE_PROFILE.tagline} · Founded 2019–20
-                </p>
+                <div className="flex items-center gap-3.5">
+                  <img
+                    src={INSTITUTE_IMAGES.logo}
+                    alt="Akshat Education Official Emblem"
+                    referrerPolicy="no-referrer"
+                    className="h-14 w-auto rounded-md border border-stone-200 bg-white p-1 object-contain shrink-0"
+                  />
+                  <p className="text-xs font-medium text-stone-600 leading-snug">
+                    {INSTITUTE_PROFILE.tagline}
+                    <br />
+                    <span className="font-mono text-stone-500">
+                      College Code: {INSTITUTE_PROFILE.collegeCode} · Sitpura, Satna (M.P.)
+                    </span>
+                  </p>
+                </div>
 
                 <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-stone-900 leading-[1.12] [text-wrap:balance]">
-                  AKSHAT MAHAYIDYALAY
+                  AKSHAT MAHAVIDYALAY
                 </h1>
 
                 <p className="text-base text-stone-700 leading-relaxed max-w-prose">
@@ -130,10 +162,10 @@ export default function App() {
                   Explore UG &amp; PG Courses
                 </a>
                 <a
-                  href="#facilities"
+                  href="#gallery"
                   className="px-5 py-2.5 text-sm font-medium text-stone-800 bg-white border border-stone-300 hover:bg-stone-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
-                  Library &amp; Labs
+                  View Campus &amp; Brochure
                 </a>
               </div>
             </div>
@@ -143,12 +175,12 @@ export default function App() {
                 <div className="aspect-[16/9] lg:h-full rounded-lg overflow-hidden border border-stone-200 bg-[#EFECE6]">
                   <ResilientImage
                     src={INSTITUTE_IMAGES.campusHero}
-                    alt="Main academic campus building and manicured lawns of AKSHAT MAHAYIDYALAY in Sitpur, Satna"
-                    fallbackTitle="AKSHAT MAHAYIDYALAY — Sitpur, Satna Campus"
+                    alt="Main campus building and bus of Akshat Smriti Mahavidyalaya Sitpura, Satna"
+                    fallbackTitle="AKSHAT MAHAVIDYALAY — Sitpura, Satna Campus"
                   />
                 </div>
                 <figcaption className="text-xs font-serif italic text-stone-500 mt-2.5">
-                  Fig. 1 — Main Academic Block and Campus Grounds, AKSHAT MAHAYIDYALAY (Gram Panchayat Sitpur, Satna).
+                  Fig. 1 — Main Academic Block and College Bus, Akshat Smriti Mahavidyalaya, Sitpura, Satna (M.P.).
                 </figcaption>
               </figure>
             </div>
@@ -158,7 +190,7 @@ export default function App() {
           <div className="mt-12 pt-8 border-t border-stone-200 grid grid-cols-2 lg:grid-cols-4 gap-6">
             {INSTITUTE_PROFILE.metrics.map((metric) => (
               <div key={metric.label} className="space-y-1">
-                <p className="font-serif text-3xl font-semibold text-stone-900 tabular-nums">
+                <p className="font-serif text-2xl sm:text-3xl font-semibold text-stone-900 tabular-nums">
                   {metric.value}
                 </p>
                 <p className="text-sm font-medium text-stone-800">{metric.label}</p>
@@ -180,7 +212,7 @@ export default function App() {
                   01. Institutional Overview
                 </p>
                 <h2 className="font-serif text-3xl font-semibold text-stone-900 [text-wrap:balance]">
-                  College Profile &amp; Academic Mission
+                  College Profile &amp; Key Features
                 </h2>
               </div>
 
@@ -188,17 +220,51 @@ export default function App() {
                 {INSTITUTE_PROFILE.collegeProfile}
               </p>
 
-              <blockquote className="py-6 my-4 border-y border-stone-200">
-                <p className="font-serif italic text-xl text-stone-800 leading-relaxed">
-                  &ldquo;{INSTITUTE_PROFILE.directorNote}&rdquo;
-                </p>
-                <footer className="mt-3 text-xs font-medium uppercase tracking-wider text-stone-500">
-                  Office of the Director · AKSHAT MAHAYIDYALAY, Sitpur (Satna)
-                </footer>
+              <blockquote className="py-6 my-4 border-y border-stone-200 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden border border-stone-300 bg-[#EFECE6] shrink-0">
+                  <ResilientImage
+                    src={INSTITUTE_IMAGES.directorPortrait}
+                    alt={`${INSTITUTE_PROFILE.directorName}, Director of AKSHAT MAHAVIDYALAY`}
+                    fallbackTitle={`${INSTITUTE_PROFILE.directorName} — Director`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <p className="font-serif italic text-lg sm:text-xl text-stone-800 leading-relaxed">
+                    &ldquo;{INSTITUTE_PROFILE.directorNote}&rdquo;
+                  </p>
+                  <footer className="mt-3 text-xs font-medium uppercase tracking-wider text-stone-600">
+                    {INSTITUTE_PROFILE.directorName} · Director, AKSHAT MAHAVIDYALAY (Sitpura, Satna)
+                  </footer>
+                </div>
               </blockquote>
+
+              <div className="space-y-2.5">
+                <h3 className="font-serif text-lg font-semibold text-stone-900">
+                  Campus Highlights &amp; Student Support
+                </h3>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-stone-700 list-disc list-inside">
+                  {INSTITUTE_PROFILE.highlightsList.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 space-y-6">
+              <figure>
+                <div className="aspect-[4/3] rounded-lg overflow-hidden border border-stone-200 bg-[#EFECE6]">
+                  <ResilientImage
+                    src={INSTITUTE_IMAGES.entranceSignboard}
+                    alt="Entrance porch signboard of Akshat Smriti Mahavidyalaya Sitpura, Satna affiliated to APS University Rewa"
+                    fallbackTitle="Entrance Porch Signboard — Sitpura, Satna"
+                  />
+                </div>
+                <figcaption className="text-xs font-serif italic text-stone-500 mt-2">
+                  Main Entrance Signboard — Affiliated to Awadhesh Pratap Singh University, Rewa.
+                </figcaption>
+              </figure>
+
               <div className="bg-white border border-stone-200 rounded-lg p-6">
                 <h3 className="font-serif text-lg font-semibold text-stone-900 pb-3 border-b border-stone-200">
                   Institute Quick Record
@@ -207,7 +273,7 @@ export default function App() {
                   {INSTITUTE_PROFILE.detailsList.map((item) => (
                     <div
                       key={item.term}
-                      className="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4"
+                      className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4"
                     >
                       <dt className="font-medium text-stone-500 shrink-0">
                         {item.term}
@@ -223,7 +289,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* Section 02: Courses Available (Undergraduate & Postgraduate) */}
+        {/* Section 02: Courses Available (Undergraduate & Postgraduate) + Scholarships & Admission Docs */}
         <section
           id="courses"
           className="max-w-6xl mx-auto px-6 py-16 border-b border-stone-200"
@@ -237,7 +303,7 @@ export default function App() {
                 Undergraduate &amp; Postgraduate Courses
               </h2>
               <p className="text-sm text-stone-600 leading-relaxed">
-                Undergraduate (B.A., B.Sc., B.Com.) and Postgraduate / Diploma (M.A., M.S.W., P.G.D.C.A.) programs affiliated to Awadhesh Pratap Singh University, Rewa (M.P.).
+                Undergraduate (B.A., B.Sc., B.C.A., B.Com.) and Postgraduate / Diploma (M.A., M.S.W., P.G.D.C.A.) programs affiliated to Awadhesh Pratap Singh University, Rewa (M.P.).
               </p>
             </div>
 
@@ -325,9 +391,7 @@ export default function App() {
                           : 'Postgraduate (PG)'}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span>
-                        {course.duration} · Degree Date: {course.degreeDate}
-                      </span>
+                      <span>Duration: {course.duration}</span>
                     </div>
 
                     <h3 className="font-serif text-xl font-semibold text-stone-900">
@@ -342,17 +406,42 @@ export default function App() {
 
                   <div className="pt-4 border-t border-stone-200 flex items-center justify-between gap-4 text-xs text-stone-600">
                     <span>Eligibility: {course.eligibility}</span>
-                    <span className="font-mono tabular-nums font-medium text-stone-800 whitespace-nowrap shrink-0">
-                      Intake: {course.intake}
+                    <span className="font-medium text-[#9A3412] whitespace-nowrap shrink-0">
+                      Free Bag, ID Card &amp; Notes
                     </span>
                   </div>
                 </article>
               ))}
             </div>
           )}
+
+          {/* Scholarships & Required Documents Strip */}
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white border border-stone-200 rounded-lg p-6 space-y-3">
+              <h3 className="font-serif text-lg font-semibold text-stone-900">
+                Government Scholarships &amp; Fee Concessions
+              </h3>
+              <ul className="space-y-1.5 text-sm text-stone-700 list-disc list-inside">
+                {SCHOLARSHIPS_AND_DOCS.scholarships.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-white border border-stone-200 rounded-lg p-6 space-y-3">
+              <h3 className="font-serif text-lg font-semibold text-stone-900">
+                Documents Required for Admission
+              </h3>
+              <ul className="space-y-1.5 text-sm text-stone-700 list-disc list-inside">
+                {SCHOLARSHIPS_AND_DOCS.documents.map((doc) => (
+                  <li key={doc}>{doc}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
 
-        {/* Section 03: Library Facility & Laboratories */}
+        {/* Section 03: Library Facility, Wi-Fi Computer Lab & Counselling */}
         <section
           id="facilities"
           className="max-w-6xl mx-auto px-6 py-16 border-b border-stone-200"
@@ -362,10 +451,10 @@ export default function App() {
               03. Campus Infrastructure
             </p>
             <h2 className="font-serif text-3xl font-semibold text-stone-900 [text-wrap:balance]">
-              Library Facility, Science Lab &amp; Computer Lab
+              Library, Wi-Fi Computer Lab &amp; Counselling Room
             </h2>
             <p className="text-sm text-stone-600 leading-relaxed">
-              Free NEP 2020 course textbooks managed by the College Librarian, alongside dedicated Science and Computer Laboratories.
+              Free NEP 2020 course textbooks managed by the College Librarian, Wi-Fi Computer Lab, Science Lab, and personal student counselling.
             </p>
           </div>
 
@@ -431,7 +520,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* Section 04: Social Activities */}
+        {/* Section 04: Social Activities & Campus Photo Gallery */}
         <section
           id="activities"
           className="max-w-6xl mx-auto px-6 py-16 border-b border-stone-200"
@@ -443,10 +532,10 @@ export default function App() {
                   04. Student Life &amp; Civic Engagement
                 </p>
                 <h2 className="font-serif text-3xl font-semibold text-stone-900 [text-wrap:balance]">
-                  Social Activities &amp; Community Outreach
+                  Social Activities, Youth Festival &amp; Outreach
                 </h2>
                 <p className="text-sm text-stone-600 leading-relaxed max-w-prose">
-                  Beyond classroom academics, students actively participate in environmental, cultural, and civic welfare initiatives across Sitpur and nearby villages.
+                  Beyond classroom academics, students actively participate in youth festivals, sports, tree plantation, cleanliness, and village Gram Panchayat awareness drives.
                 </p>
               </div>
 
@@ -474,14 +563,59 @@ export default function App() {
                 <div className="aspect-[4/3] lg:h-full rounded-lg overflow-hidden border border-stone-200 bg-[#EFECE6]">
                   <ResilientImage
                     src={INSTITUTE_IMAGES.socialActivities}
-                    alt="Village tree plantation, cleanliness, voter awareness, and health camps by AKSHAT MAHAYIDYALAY"
-                    fallbackTitle="Social Activities · Village & Gram Panchayat Outreach"
+                    alt="Annual function, Youth Festival and trophy distribution at Akshat Mahavidyalaya Sitpura, Satna"
+                    fallbackTitle="Youth Festival & Prize Distribution Ceremony"
                   />
                 </div>
                 <figcaption className="text-xs font-serif italic text-stone-500 mt-2.5">
-                  Fig. 5 — Rural outreach, tree plantation, cleanliness, and Health Camp activities.
+                  Fig. 5 — Annual cultural &amp; prize distribution ceremony at Akshat Mahavidyalaya, Sitpura.
                 </figcaption>
               </figure>
+            </div>
+          </div>
+
+          {/* Campus Photo Gallery & Admission Brochure */}
+          <div id="gallery" className="mt-16 pt-12 border-t border-stone-200">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div className="space-y-1">
+                <p className="text-xs font-medium uppercase tracking-widest text-stone-500">
+                  Campus Archive
+                </p>
+                <h3 className="font-serif text-2xl font-semibold text-stone-900">
+                  Campus Photos, Certificates &amp; Official Admission Brochure
+                </h3>
+              </div>
+              <p className="text-xs text-stone-500">
+                Click any photo to view full size
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {CAMPUS_GALLERY.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSelectedGalleryItem(item)}
+                  className="group text-left bg-white border border-stone-200 rounded-lg overflow-hidden hover:border-stone-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/40"
+                >
+                  <div className="aspect-[4/3] bg-[#EFECE6] overflow-hidden">
+                    <ResilientImage
+                      src={item.image}
+                      alt={item.title}
+                      fallbackTitle={item.title}
+                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200"
+                    />
+                  </div>
+                  <div className="p-4 space-y-1">
+                    <p className="font-serif text-base font-semibold text-stone-900">
+                      {item.title}
+                    </p>
+                    <p className="text-xs text-stone-600 leading-relaxed">
+                      {item.caption}
+                    </p>
+                  </div>
+                </button>
+              ))}
             </div>
           </div>
         </section>
@@ -498,7 +632,7 @@ export default function App() {
                   Contact Information
                 </h2>
                 <p className="text-sm text-stone-600 leading-relaxed">
-                  Reach the Administrative Office of AKSHAT MAHAYIDYALAY for admissions, NEP 2020 library cards, and course guidance.
+                  Visit our Sitpura Campus or Satna City Office for admissions, NEP 2020 free textbook access, and scholarship assistance.
                 </p>
               </div>
 
@@ -509,12 +643,26 @@ export default function App() {
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-xs font-medium text-stone-500">Campus Address</p>
-                    <p className="font-medium text-stone-900 mt-0.5">
-                      {CONTACT_INFO.address}
+                    <p className="text-xs font-medium text-stone-500">
+                      College Campus
                     </p>
-                    <p className="text-xs text-stone-600 mt-0.5">
-                      Affiliated to {CONTACT_INFO.affiliation}
+                    <p className="font-medium text-stone-900 mt-0.5">
+                      {CONTACT_INFO.campusAddress}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="py-4 flex items-start gap-3.5">
+                  <Building2
+                    className="w-4 h-4 text-[#1E3A8A] shrink-0 mt-1"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-xs font-medium text-stone-500">
+                      Satna City Office
+                    </p>
+                    <p className="font-medium text-stone-900 mt-0.5">
+                      {CONTACT_INFO.cityOfficeAddress}
                     </p>
                   </div>
                 </div>
@@ -525,10 +673,15 @@ export default function App() {
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-xs font-medium text-stone-500">Office Phone</p>
-                    <p className="font-medium text-stone-900 tabular-nums mt-0.5">
-                      {CONTACT_INFO.contactPhone}
+                    <p className="text-xs font-medium text-stone-500">
+                      Contact Number
                     </p>
+                    <a
+                      href={`tel:${CONTACT_INFO.contactPhone}`}
+                      className="font-medium text-stone-900 tabular-nums hover:text-[#1E3A8A] hover:underline mt-0.5 inline-block"
+                    >
+                      {CONTACT_INFO.contactPhone}
+                    </a>
                   </div>
                 </div>
 
@@ -538,10 +691,15 @@ export default function App() {
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-xs font-medium text-stone-500">Official Email</p>
-                    <p className="font-medium text-stone-900 mt-0.5">
-                      {CONTACT_INFO.contactEmail}
+                    <p className="text-xs font-medium text-stone-500">
+                      Official Email
                     </p>
+                    <a
+                      href={`mailto:${CONTACT_INFO.contactEmail}`}
+                      className="font-medium text-[#1E3A8A] hover:underline mt-0.5 inline-block"
+                    >
+                      {CONTACT_INFO.contactEmail}
+                    </a>
                   </div>
                 </div>
 
@@ -551,12 +709,14 @@ export default function App() {
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-xs font-medium text-stone-500">Office Hours</p>
+                    <p className="text-xs font-medium text-stone-500">
+                      Office Hours &amp; Affiliation
+                    </p>
                     <p className="font-medium text-stone-900 mt-0.5">
                       {CONTACT_INFO.officeHours}
                     </p>
                     <p className="text-xs text-stone-600 mt-0.5">
-                      {CONTACT_INFO.officeDesk}
+                      Code: {CONTACT_INFO.collegeCode} · {CONTACT_INFO.affiliation}
                     </p>
                   </div>
                 </div>
@@ -569,7 +729,7 @@ export default function App() {
                   Admission &amp; General Inquiry Form
                 </h3>
                 <p className="text-xs text-stone-600 mb-6">
-                  Submit your details and course preference for callback from the college office.
+                  Submit your details and course preference to connect with our Counselling Room &amp; Admissions Desk.
                 </p>
 
                 {inquirySubmitted ? (
@@ -579,7 +739,7 @@ export default function App() {
                       Inquiry Recorded
                     </div>
                     <p className="text-sm text-emerald-900 leading-relaxed">
-                      Thank you for contacting AKSHAT MAHAYIDYALAY. You may also visit the {CONTACT_INFO.officeDesk} during office hours ({CONTACT_INFO.officeHours}).
+                      Thank you for contacting {CONTACT_INFO.instituteName}. For urgent queries, please call {CONTACT_INFO.contactPhone} or email {CONTACT_INFO.contactEmail}.
                     </p>
                     <button
                       type="button"
@@ -644,6 +804,7 @@ export default function App() {
                       >
                         <option value="B.A. (Undergraduate)">B.A. — Bachelor of Arts (3 Years)</option>
                         <option value="B.Sc. (Undergraduate)">B.Sc. — Bachelor of Science (3 Years)</option>
+                        <option value="B.C.A. (Undergraduate)">B.C.A. — Bachelor of Computer Applications (3 Years)</option>
                         <option value="B.Com. (Undergraduate)">B.Com. — Bachelor of Commerce (3 Years)</option>
                         <option value="M.A. (Postgraduate)">M.A. — Master of Arts (2 Years)</option>
                         <option value="M.S.W. (Postgraduate)">M.S.W. — Master of Social Work (2 Years)</option>
@@ -663,12 +824,16 @@ export default function App() {
                         rows={3}
                         value={inquiryMessage}
                         onChange={(e) => setInquiryMessage(e.target.value)}
-                        placeholder="Ask about admission dates, NEP 2020 library books, or lab schedules..."
+                        placeholder="Ask about admission dates, scholarships (Gaon Ki Beti / SC-ST-OBC), bus route, or NEP 2020 library..."
                         className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-stone-300 rounded-lg text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/25 focus:border-[#1E3A8A]"
                       />
                     </div>
 
-                    <div className="pt-2 flex justify-end">
+                    <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-1.5 text-xs text-stone-500 tabular-nums">
+                        <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                        Direct Helpline: {CONTACT_INFO.contactPhone}
+                      </span>
                       <button
                         type="submit"
                         className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1E3A8A] hover:bg-[#172554] rounded-lg transition-colors whitespace-nowrap shrink-0"
@@ -687,13 +852,21 @@ export default function App() {
       {/* Clean Institutional Footer */}
       <footer className="bg-[#F3EFE7] border-t border-stone-200">
         <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-stone-600">
-          <div className="space-y-1">
-            <p className="font-serif text-base font-semibold text-stone-900">
-              {CONTACT_INFO.instituteName}
-            </p>
-            <p>
-              {CONTACT_INFO.address} · Affiliated to {CONTACT_INFO.affiliation} · {CONTACT_INFO.contactEmail}
-            </p>
+          <div className="flex items-center gap-3.5">
+            <img
+              src={INSTITUTE_IMAGES.logo}
+              alt="Akshat Mahavidyalay Logo"
+              referrerPolicy="no-referrer"
+              className="h-10 w-auto rounded border border-stone-300 bg-white p-0.5 object-contain shrink-0"
+            />
+            <div className="space-y-1">
+              <p className="font-serif text-base font-semibold text-stone-900">
+                {CONTACT_INFO.instituteName} (Code: {CONTACT_INFO.collegeCode})
+              </p>
+              <p>
+                {CONTACT_INFO.campusAddress} · {CONTACT_INFO.contactPhone} · {CONTACT_INFO.contactEmail}
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-5">
@@ -715,6 +888,47 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Lightbox Modal for Campus Gallery & Admission Brochure */}
+      {selectedGalleryItem && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/80 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedGalleryItem.title}
+          onClick={() => setSelectedGalleryItem(null)}
+        >
+          <div
+            className="max-w-3xl w-full bg-white border border-stone-300 rounded-xl overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-stone-200">
+              <div>
+                <h3 className="font-serif text-lg font-semibold text-stone-900">
+                  {selectedGalleryItem.title}
+                </h3>
+                <p className="text-xs text-stone-600">{selectedGalleryItem.caption}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedGalleryItem(null)}
+                aria-label="Close image preview"
+                className="p-1.5 text-stone-600 hover:text-stone-900 hover:bg-stone-100 rounded-md"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="bg-[#FBF9F5] p-4 max-h-[80vh] overflow-y-auto flex justify-center">
+              <img
+                src={selectedGalleryItem.image}
+                alt={selectedGalleryItem.title}
+                referrerPolicy="no-referrer"
+                className="max-w-full max-h-[72vh] w-auto h-auto object-contain rounded"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
