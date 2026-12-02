@@ -225,13 +225,11 @@ export const SOCIAL_ACTIVITIES: ActivityItem[] = [
   },
 ];
 
-export const DEFAULT_HOSTINGER_NOTICE = {
-  hostingProvider: 'Web Server',
-  errorCode: 'Official Institute Portal',
-  headline: 'Website Management & Simple HTML Export',
-  message:
-    'Update contact information for AKSHAT MAHAYIDYALAY or download a clean, single-file HTML and JavaScript version of this homepage for direct upload to your web server.',
-  etaText: 'Founded 2019–20 · Sitpur, Satna (M.P.)',
+export const CONTACT_INFO = {
+  instituteName: 'AKSHAT MAHAYIDYALAY',
+  affiliation: 'Awadhesh Pratap Singh (APS) University, Rewa (M.P.)',
+  officeHours: 'Monday to Saturday · 08:30 AM – 04:00 PM',
+  officeDesk: 'Administrative Block, Ground Floor · Desk 01',
   contactEmail: 'info@akshatmahayidyalay.edu.in',
   contactPhone: '+91 98000 00000',
   address: 'Gram Panchayat Sitpur, 8 km from Satna (M.P.)',

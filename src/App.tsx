@@ -1,33 +1,26 @@
-import { useMemo, useState } from 'react';
-import { Download, Search, FileCode2 } from 'lucide-react';
+import { FormEvent, useMemo, useState } from 'react';
+import { CheckCircle2, Mail, MapPin, Phone, Search, Clock } from 'lucide-react';
 import {
+  CONTACT_INFO,
   COURSES,
-  DEFAULT_HOSTINGER_NOTICE,
   FACILITIES,
   INSTITUTE_IMAGES,
   INSTITUTE_PROFILE,
   SOCIAL_ACTIVITIES,
 } from './data/instituteData';
 import { ResilientImage } from './components/ResilientImage';
-import { HostingerUpdateModal } from './components/HostingerUpdateModal';
-import {
-  generateSimpleHostingerHtml,
-  HostingerExportConfig,
-} from './utils/hostingerHtmlGenerator';
 
 type CourseFilter = 'ALL' | 'UG' | 'PG';
 
 export default function App() {
   const [courseFilter, setCourseFilter] = useState<CourseFilter>('ALL');
   const [courseQuery, setCourseQuery] = useState('');
-  const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
 
-  const [hostingerConfig, setHostingerConfig] = useState<HostingerExportConfig>({
-    etaText: DEFAULT_HOSTINGER_NOTICE.etaText,
-    contactEmail: DEFAULT_HOSTINGER_NOTICE.contactEmail,
-    contactPhone: DEFAULT_HOSTINGER_NOTICE.contactPhone,
-    address: DEFAULT_HOSTINGER_NOTICE.address,
-  });
+  const [senderName, setSenderName] = useState('');
+  const [senderPhone, setSenderPhone] = useState('');
+  const [selectedProgram, setSelectedProgram] = useState('B.A. (Undergraduate)');
+  const [inquiryMessage, setInquiryMessage] = useState('');
+  const [inquirySubmitted, setInquirySubmitted] = useState(false);
 
   const filteredCourses = useMemo(() => {
     const query = courseQuery.trim().toLowerCase();
@@ -44,17 +37,13 @@ export default function App() {
     });
   }, [courseFilter, courseQuery]);
 
-  const handleQuickDownloadHtml = () => {
-    const htmlSource = generateSimpleHostingerHtml(hostingerConfig);
-    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'index.html';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+  const handleInquirySubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!senderName.trim() || !senderPhone.trim()) return;
+    setInquirySubmitted(true);
+    setSenderName('');
+    setSenderPhone('');
+    setInquiryMessage('');
   };
 
   return (
@@ -70,7 +59,7 @@ export default function App() {
             AKSHAT MAHAYIDYALAY
           </a>
 
-          {/* Zone 2: 5 concise single-line navigation links */}
+          {/* Zone 2: 4 concise single-line navigation links */}
           <nav
             aria-label="Primary Navigation"
             className="hidden md:flex items-center gap-6 text-sm font-medium text-stone-700"
@@ -99,23 +88,16 @@ export default function App() {
             >
               Activities
             </a>
-            <a
-              href="#update-label"
-              className="hover:text-[#1E3A8A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-            >
-              Updates
-            </a>
           </nav>
 
           {/* Zone 3: 1 primary action */}
           <div className="flex items-center shrink-0">
-            <button
-              type="button"
-              onClick={() => setIsUpdateModalOpen(true)}
+            <a
+              href="#contact"
               className="px-4 py-2 text-xs font-semibold text-white bg-[#1E3A8A] hover:bg-[#172554] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
-              Update Website
-            </button>
+              Contact Us
+            </a>
           </div>
         </div>
       </header>
@@ -128,7 +110,7 @@ export default function App() {
             <div className="lg:col-span-5 flex flex-col justify-between gap-8">
               <div className="space-y-5">
                 <p className="text-xs font-medium uppercase tracking-widest text-stone-500">
-                  {INSTITUTE_PROFILE.tagline} · {hostingerConfig.etaText}
+                  {INSTITUTE_PROFILE.tagline} · Founded 2019–20
                 </p>
 
                 <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-stone-900 leading-[1.12] [text-wrap:balance]">
@@ -504,77 +486,198 @@ export default function App() {
           </div>
         </section>
 
-        {/* Section 05: Website Management & Simple HTML Export */}
-        <section id="update-label" className="max-w-6xl mx-auto px-6 py-16">
-          <div className="bg-white border border-stone-300 rounded-xl p-8 md:p-10 space-y-6">
-            <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-6 border-b border-stone-200">
-              <div className="space-y-2 max-w-2xl">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#1E3A8A]">
-                  <FileCode2 className="w-4 h-4" aria-hidden="true" />
-                  <span>05. Website Update Label · Institute Portal</span>
-                </div>
-                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-stone-900">
-                  {DEFAULT_HOSTINGER_NOTICE.headline}
+        {/* Section 05: Contact Information */}
+        <section id="contact" className="max-w-6xl mx-auto px-6 py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-5 space-y-6">
+              <div className="space-y-2">
+                <p className="text-xs font-medium uppercase tracking-widest text-stone-500">
+                  05. Admissions &amp; Inquiries
+                </p>
+                <h2 className="font-serif text-3xl font-semibold text-stone-900 [text-wrap:balance]">
+                  Contact Information
                 </h2>
-                <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
-                  {DEFAULT_HOSTINGER_NOTICE.message}
+                <p className="text-sm text-stone-600 leading-relaxed">
+                  Reach the Administrative Office of AKSHAT MAHAYIDYALAY for admissions, NEP 2020 library cards, and course guidance.
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
-                <button
-                  type="button"
-                  onClick={handleQuickDownloadHtml}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#1E3A8A] hover:bg-[#172554] rounded-lg transition-colors whitespace-nowrap shrink-0"
-                >
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                  Download Simple HTML/JS
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsUpdateModalOpen(true)}
-                  className="px-5 py-2.5 text-sm font-medium text-stone-800 bg-[#FBF9F5] border border-stone-300 hover:bg-stone-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
-                >
-                  Edit Details &amp; View Code
-                </button>
+              <div className="divide-y divide-stone-200 border-y border-stone-200 text-sm">
+                <div className="py-4 flex items-start gap-3.5">
+                  <MapPin
+                    className="w-4 h-4 text-[#1E3A8A] shrink-0 mt-1"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-xs font-medium text-stone-500">Campus Address</p>
+                    <p className="font-medium text-stone-900 mt-0.5">
+                      {CONTACT_INFO.address}
+                    </p>
+                    <p className="text-xs text-stone-600 mt-0.5">
+                      Affiliated to {CONTACT_INFO.affiliation}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="py-4 flex items-start gap-3.5">
+                  <Phone
+                    className="w-4 h-4 text-[#1E3A8A] shrink-0 mt-1"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-xs font-medium text-stone-500">Office Phone</p>
+                    <p className="font-medium text-stone-900 tabular-nums mt-0.5">
+                      {CONTACT_INFO.contactPhone}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="py-4 flex items-start gap-3.5">
+                  <Mail
+                    className="w-4 h-4 text-[#1E3A8A] shrink-0 mt-1"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-xs font-medium text-stone-500">Official Email</p>
+                    <p className="font-medium text-stone-900 mt-0.5">
+                      {CONTACT_INFO.contactEmail}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="py-4 flex items-start gap-3.5">
+                  <Clock
+                    className="w-4 h-4 text-[#1E3A8A] shrink-0 mt-1"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-xs font-medium text-stone-500">Office Hours</p>
+                    <p className="font-medium text-stone-900 mt-0.5">
+                      {CONTACT_INFO.officeHours}
+                    </p>
+                    <p className="text-xs text-stone-600 mt-0.5">
+                      {CONTACT_INFO.officeDesk}
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-              <div className="space-y-1">
-                <p className="text-xs font-medium text-stone-500">
-                  University Affiliation
+            <div className="lg:col-span-7">
+              <div className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8">
+                <h3 className="font-serif text-xl font-semibold text-stone-900 mb-1">
+                  Admission &amp; General Inquiry Form
+                </h3>
+                <p className="text-xs text-stone-600 mb-6">
+                  Submit your details and course preference for callback from the college office.
                 </p>
-                <p className="font-medium text-stone-900">
-                  APS University, Rewa (M.P.)
-                </p>
-                <p className="text-xs text-stone-600">
-                  Founded 2019–20 for rural undergraduate and postgraduate education.
-                </p>
-              </div>
 
-              <div className="space-y-1">
-                <p className="text-xs font-medium text-stone-500">
-                  Website Format
-                </p>
-                <p className="font-medium text-stone-900">
-                  {hostingerConfig.etaText}
-                </p>
-                <p className="text-xs text-stone-600">
-                  Simple HTML + JavaScript export ready for quick updates.
-                </p>
-              </div>
+                {inquirySubmitted ? (
+                  <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-lg space-y-3">
+                    <div className="flex items-center gap-2 text-emerald-900 font-semibold text-sm">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-700" aria-hidden="true" />
+                      Inquiry Recorded
+                    </div>
+                    <p className="text-sm text-emerald-900 leading-relaxed">
+                      Thank you for contacting AKSHAT MAHAYIDYALAY. You may also visit the {CONTACT_INFO.officeDesk} during office hours ({CONTACT_INFO.officeHours}).
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setInquirySubmitted(false)}
+                      className="px-4 py-2 text-xs font-semibold text-white bg-[#1E3A8A] hover:bg-[#172554] rounded-lg transition-colors"
+                    >
+                      Send Another Inquiry
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleInquirySubmit} className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          htmlFor="inquiry-name"
+                          className="block text-xs font-medium text-stone-700 mb-1.5"
+                        >
+                          Student / Parent Name
+                        </label>
+                        <input
+                          id="inquiry-name"
+                          type="text"
+                          required
+                          value={senderName}
+                          onChange={(e) => setSenderName(e.target.value)}
+                          placeholder="Enter full name"
+                          className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-stone-300 rounded-lg text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/25 focus:border-[#1E3A8A]"
+                        />
+                      </div>
 
-              <div className="space-y-1">
-                <p className="text-xs font-medium text-stone-500">
-                  Admissions &amp; Helpdesk
-                </p>
-                <p className="font-medium text-stone-900">
-                  {hostingerConfig.contactEmail}
-                </p>
-                <p className="text-xs text-stone-600">
-                  {hostingerConfig.contactPhone} · {hostingerConfig.address}
-                </p>
+                      <div>
+                        <label
+                          htmlFor="inquiry-phone"
+                          className="block text-xs font-medium text-stone-700 mb-1.5"
+                        >
+                          Mobile Number
+                        </label>
+                        <input
+                          id="inquiry-phone"
+                          type="tel"
+                          required
+                          value={senderPhone}
+                          onChange={(e) => setSenderPhone(e.target.value)}
+                          placeholder="Enter 10-digit mobile number"
+                          className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-stone-300 rounded-lg text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/25 focus:border-[#1E3A8A]"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="inquiry-course"
+                        className="block text-xs font-medium text-stone-700 mb-1.5"
+                      >
+                        Course of Interest
+                      </label>
+                      <select
+                        id="inquiry-course"
+                        value={selectedProgram}
+                        onChange={(e) => setSelectedProgram(e.target.value)}
+                        className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-stone-300 rounded-lg text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/25 focus:border-[#1E3A8A]"
+                      >
+                        <option value="B.A. (Undergraduate)">B.A. — Bachelor of Arts (3 Years)</option>
+                        <option value="B.Sc. (Undergraduate)">B.Sc. — Bachelor of Science (3 Years)</option>
+                        <option value="B.Com. (Undergraduate)">B.Com. — Bachelor of Commerce (3 Years)</option>
+                        <option value="M.A. (Postgraduate)">M.A. — Master of Arts (2 Years)</option>
+                        <option value="M.S.W. (Postgraduate)">M.S.W. — Master of Social Work (2 Years)</option>
+                        <option value="P.G.D.C.A. (Diploma)">P.G.D.C.A. — Computer Applications (1 Year)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="inquiry-message"
+                        className="block text-xs font-medium text-stone-700 mb-1.5"
+                      >
+                        Message or Question (Optional)
+                      </label>
+                      <textarea
+                        id="inquiry-message"
+                        rows={3}
+                        value={inquiryMessage}
+                        onChange={(e) => setInquiryMessage(e.target.value)}
+                        placeholder="Ask about admission dates, NEP 2020 library books, or lab schedules..."
+                        className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-stone-300 rounded-lg text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/25 focus:border-[#1E3A8A]"
+                      />
+                    </div>
+
+                    <div className="pt-2 flex justify-end">
+                      <button
+                        type="submit"
+                        className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1E3A8A] hover:bg-[#172554] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                      >
+                        Submit Inquiry
+                      </button>
+                    </div>
+                  </form>
+                )}
               </div>
             </div>
           </div>
@@ -586,10 +689,10 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-stone-600">
           <div className="space-y-1">
             <p className="font-serif text-base font-semibold text-stone-900">
-              AKSHAT MAHAYIDYALAY
+              {CONTACT_INFO.instituteName}
             </p>
             <p>
-              {hostingerConfig.address} · Affiliated to APS University, Rewa (M.P.) · {hostingerConfig.contactEmail}
+              {CONTACT_INFO.address} · Affiliated to {CONTACT_INFO.affiliation} · {CONTACT_INFO.contactEmail}
             </p>
           </div>
 
@@ -606,20 +709,12 @@ export default function App() {
             <a href="#activities" className="hover:text-stone-900">
               Social Activities
             </a>
-            <a href="#update-label" className="hover:text-stone-900 font-medium">
-              Update Website
+            <a href="#contact" className="hover:text-stone-900 font-medium">
+              Contact Us
             </a>
           </div>
         </div>
       </footer>
-
-      {/* Website Export & Update Drawer Modal */}
-      <HostingerUpdateModal
-        isOpen={isUpdateModalOpen}
-        onClose={() => setIsUpdateModalOpen(false)}
-        config={hostingerConfig}
-        onUpdateConfig={setHostingerConfig}
-      />
     </div>
   );
 }
